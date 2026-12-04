@@ -610,14 +610,13 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   margin: 0;
 }
 .fact--status .fact__value { font-size: 25px; line-height: 1.1; }
-/* The citation belongs on the label line, out at the right edge, the way
-   a source line does -- not trailing the status word, where it competed
-   with it. Absolute because it is the third child of .iucn in the DOM
-   and the markup is shared by all 40 pages. */
+/* The citation sits under the status word as a secondary line, not beside
+   it where it competed with it, and not out at the right edge where it
+   floated free of what it cites. It is the third child of .iucn, so a
+   full-width basis breaks it onto its own row -- no markup change, which
+   matters because the same block is generated for all 40 pages. */
 .fact--status .fact__source {
-  position: absolute;
-  top: 22px;
-  right: 0;
+  flex-basis: 100%;
   margin: 0;
 }
 
@@ -736,11 +735,8 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   .iucn__track { gap: 7px; }
   .iucn__step { width: 9px; height: 9px; }
   .iucn__step[aria-current="true"] { padding: 4px 10px 5px; font-size: 11.5px; }
-  /* The status word drops a size and the citation comes back into the
-     flow: at this width there is no room beside the label for it. */
   .fact--status { padding: 18px 0; gap: 10px; }
   .fact--status .fact__value { font-size: 21px; }
-  .fact--status .fact__source { position: static; }
   .fact--project { gap: 11px; }
 }
 
