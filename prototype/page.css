@@ -506,13 +506,22 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
    dashboard dropped into an article. Hairlines frame the block, type
    scale carries the hierarchy, and the only fills left are the IUCN
    category colours, which are data. */
+.facts {
+  margin: 30px 0 34px;
+  border-top: 1px solid rgba(var(--brown-rgb), .28);
+  border-bottom: 1px solid rgba(var(--brown-rgb), .28);
+}
+
+/* Only the measurements are a grid. Status and the project row used to be
+   grid items spanning 1 / -1, and a spanning item keeps auto-fit from
+   collapsing the tracks it crosses -- so a species with three facts got
+   five tracks and sat in the left 60% of the panel with a hole beside it.
+   Out of the grid, auto-fit collapses what is empty and the facts that
+   exist share the full width, whether there are three of them or nine. */
 .facts__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 0 30px;
-  margin: 30px 0 34px;
-  border-top: 1px solid rgba(var(--brown-rgb), .28);
-  border-bottom: 1px solid rgba(var(--brown-rgb), .28);
 }
 
 /* Three levels in this block. Conservation status is the fact the page
@@ -588,7 +597,6 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
    line rather than sitting in the grid as one tile among six. */
 .fact--status {
   position: relative;
-  grid-column: 1 / -1;
   gap: 13px;
   padding: 22px 0;
   background: transparent;
@@ -664,7 +672,6 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
 /* ── Related project: the bridge from "nice cat" to "we work on it" ── */
 
 .fact--project {
-  grid-column: 1 / -1;
   flex-direction: row;
   align-items: center;
   gap: 14px;
