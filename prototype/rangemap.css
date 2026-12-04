@@ -262,13 +262,40 @@
 .rmtoggle:focus-visible {
   outline: none; box-shadow: 0 0 0 3px rgba(var(--gold-rgb), .55);
 }
-.rmtoggle[aria-pressed="false"] { opacity: .45; }
+/* These are checkboxes, not a legend. At rest both bands are on, and the
+   only thing marking the off state was opacity: .45 on the whole chip --
+   a fade reads as "disabled", not as "unchecked", and a reader who never
+   turns one off has nothing telling them the chips do anything at all.
+   The swatch now carries the state: the band's own colour with a tick
+   when it is on the map, an empty box when it is not. */
 .rmtoggle .sw {
-  width: 13px; height: 13px; border-radius: 3px; flex: none;
+  position: relative;
+  width: 14px; height: 14px; border-radius: 3px; flex: none;
   border: 1px solid rgba(var(--brown-rgb), .3);
+  transition: background .14s, border-color .14s;
 }
 .sw--resident { background: var(--gold-300); }
 .sw--possible { background: color-mix(in srgb, var(--project-tsavo) 30%, var(--cream-200)); }
+
+.rmtoggle[aria-pressed="true"] .sw::after {
+  content: "";
+  position: absolute; left: 4px; top: 1px;
+  width: 3px; height: 7px;
+  border: solid var(--espresso-900);
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+/* Off: the swatch empties out, so the chip stops claiming a colour the
+   map is no longer showing. The label dims, but the chip itself stays at
+   full opacity -- it is still a live control. */
+.rmtoggle[aria-pressed="false"] {
+  color: var(--brown-400);
+  background: transparent;
+}
+.rmtoggle[aria-pressed="false"] .sw {
+  background: transparent;
+  border-color: rgba(var(--brown-rgb), .35);
+}
 
 .rangemap__readout {
   font-family: var(--font-display); font-size: 14px; line-height: 1.5;
