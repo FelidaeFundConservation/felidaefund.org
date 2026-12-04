@@ -538,17 +538,6 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   min-width: 0;
 }
 
-/* These are measurements, not controls. They used to lift and glow on
-   hover, which promised a click that was never there. */
-.fact:hover {
-  border-color: transparent;
-  box-shadow: none;
-  transform: none;
-}
-/* The project row is tertiary and has no box, so it keeps its own
-   quieter hover rather than lifting like a card. */
-.fact--project:hover { box-shadow: none; transform: none; }
-
 .fact__icon { width: 19px; height: 19px; color: var(--page-accent, var(--brown-700)); flex: none; }
 .fact__icon svg { width: 100%; height: 100%; display: block; }
 
@@ -596,10 +585,12 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
    line rather than sitting in the grid as one tile among six. */
 .fact--status {
   position: relative;
-  gap: 13px;
+  gap: 5px;
   padding: 22px 0;
   background: transparent;
-  border-bottom: 1px solid rgba(var(--brown-rgb), .15);
+  /* Lighter than the panel's own frame (.28) but still legible: at .15
+     it was so faint it read as a rendering artefact. */
+  border-bottom: 1px solid rgba(var(--brown-rgb), .22);
 }
 /* Grid, not a wrapping flex row: the citation is a flex item on its own
    line, and a flex item's main size is its basis, so a full-width basis
@@ -612,7 +603,7 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   grid-template-columns: auto auto;
   justify-content: start;
   align-items: center;
-  gap: 9px 14px;
+  gap: 5px 14px;
   margin: 0;
 }
 .fact--status .fact__value { font-size: 25px; line-height: 1.1; }
@@ -633,7 +624,6 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 2px 0;
 }
 
 /* The IUCN Red List's own category colours, used as published, so the
@@ -691,7 +681,7 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
      panel, so its rule is the panel's own bottom edge. */
   background: transparent;
   border: 0;
-  border-top: 1px solid rgba(var(--brown-rgb), .15);
+  border-top: 1px solid rgba(var(--brown-rgb), .22);
   border-radius: 0;
   padding: 16px 0;
   margin-top: 0;
