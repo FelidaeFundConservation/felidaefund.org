@@ -248,53 +248,43 @@
   display: flex; flex-wrap: wrap; gap: 8px;
   margin: 0 0 8px;
 }
+/* The chip is the swatch. A checkbox inside a pill is two control
+   metaphors arguing -- the chip is already the selectable thing, and a
+   tick box turned the bar into a form. So the chip carries the colour it
+   draws on the map: filled while that band is shown, emptied to an
+   outline when it is not. Nothing to read, and the state of the map is
+   the state of the bar. */
 .rmtoggle {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center;
   font-family: var(--font-display); font-size: 12.5px; font-weight: 600;
-  letter-spacing: .03em; color: var(--brown-800);
-  background: var(--cream-200);
-  border: 1px solid rgba(var(--brown-rgb), .18);
+  letter-spacing: .03em;
+  border: 1px solid transparent;
   border-radius: 999px;
   padding: 6px 14px 7px;
-  transition: background .14s, border-color .14s, opacity .14s;
+  transition: background .14s, border-color .14s, color .14s;
 }
-.rmtoggle:hover { border-color: rgba(var(--brown-rgb), .4); }
+.rmtoggle[aria-pressed="true"] {
+  color: var(--espresso-900);
+  border-color: rgba(var(--brown-rgb), .22);
+}
+.rmtoggle[data-band="resident"][aria-pressed="true"] { background: var(--gold-300); }
+.rmtoggle[data-band="possible"][aria-pressed="true"] {
+  background: color-mix(in srgb, var(--project-tsavo) 30%, var(--cream-200));
+}
+/* Off: an empty outline of the same chip. Full opacity, because it is
+   still a live control -- only the fill and the label step back. */
+.rmtoggle[aria-pressed="false"] {
+  background: transparent;
+  color: var(--brown-400);
+  border-color: rgba(var(--brown-rgb), .26);
+}
+.rmtoggle[aria-pressed="false"]:hover {
+  color: var(--brown-700);
+  border-color: rgba(var(--brown-rgb), .45);
+}
+.rmtoggle[aria-pressed="true"]:hover { border-color: rgba(var(--brown-rgb), .45); }
 .rmtoggle:focus-visible {
   outline: none; box-shadow: 0 0 0 3px rgba(var(--gold-rgb), .55);
-}
-/* These are checkboxes, not a legend. At rest both bands are on, and the
-   only thing marking the off state was opacity: .45 on the whole chip --
-   a fade reads as "disabled", not as "unchecked", and a reader who never
-   turns one off has nothing telling them the chips do anything at all.
-   The swatch now carries the state: the band's own colour with a tick
-   when it is on the map, an empty box when it is not. */
-.rmtoggle .sw {
-  position: relative;
-  width: 14px; height: 14px; border-radius: 3px; flex: none;
-  border: 1px solid rgba(var(--brown-rgb), .3);
-  transition: background .14s, border-color .14s;
-}
-.sw--resident { background: var(--gold-300); }
-.sw--possible { background: color-mix(in srgb, var(--project-tsavo) 30%, var(--cream-200)); }
-
-.rmtoggle[aria-pressed="true"] .sw::after {
-  content: "";
-  position: absolute; left: 4px; top: 1px;
-  width: 3px; height: 7px;
-  border: solid var(--espresso-900);
-  border-width: 0 2px 2px 0;
-  transform: rotate(42deg);
-}
-/* Off: the swatch empties out, so the chip stops claiming a colour the
-   map is no longer showing. The label dims, but the chip itself stays at
-   full opacity -- it is still a live control. */
-.rmtoggle[aria-pressed="false"] {
-  color: var(--brown-400);
-  background: transparent;
-}
-.rmtoggle[aria-pressed="false"] .sw {
-  background: transparent;
-  border-color: rgba(var(--brown-rgb), .35);
 }
 
 .rangemap__readout {

@@ -40,10 +40,10 @@ def build(slug, data_dir):
     bar = []
     if res:
         bar.append('<button type="button" class="rmtoggle" data-band="resident" aria-pressed="true">'
-                   '<span class="sw sw--resident"></span>Extant (resident)</button>')
+                   'Extant (resident)</button>')
     if pos:
         bar.append('<button type="button" class="rmtoggle" data-band="possible" aria-pressed="true">'
-                   '<span class="sw sw--possible"></span>Possibly Extant (resident)</button>')
+                   'Possibly Extant (resident)</button>')
 
     frag = f'''<figure class="prose-figure rangemap">
             <div class="rangemap__head">
