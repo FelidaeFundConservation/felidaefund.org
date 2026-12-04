@@ -219,7 +219,14 @@
 /* Reset is a way back, not a third control. No chip, no shadow, and it
    only appears once there is something to go back from. */
 .rmzoom--reset {
-  width: auto; height: auto; padding: 5px 3px;
+  /* Still just the word -- but a word is a target, and WCAG 2.2 SC 2.5.8
+     wants 24 CSS px. This was 42x21 sitting 6px under the minus button,
+     too close for the spacing exception to cover it: on a phone you went
+     for reset and hit zoom out. Padding only, so nothing moves at rest. */
+  width: auto; height: auto;
+  min-height: 26px;
+  margin-top: 3px;
+  padding: 5px 7px;
   font-size: 10.5px; font-weight: 600; letter-spacing: .07em;
   text-transform: uppercase;
   color: var(--brown-400);
@@ -376,6 +383,8 @@
   .rangemap__zoom { right: 8px; top: 8px; }
   .rangemap__cue-pill { font-size: 11.5px; padding: 9px 14px 10px 12px; gap: 7px; }
   .rmzoom { width: 38px; height: 38px; }
+  /* Touch: the zoom buttons go up to 38, so reset goes with them. */
+  .rmzoom--reset { width: auto; height: auto; min-height: 32px; padding: 7px 9px; }
   .prose-figure.rangemap { margin: 24px 0; }
   .rangemap__bar { gap: 6px; margin-bottom: 8px; }
   .rmtoggle { font-size: 12px; padding: 6px 11px 7px; }
