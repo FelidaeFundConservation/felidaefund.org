@@ -261,7 +261,7 @@
   border: 1px solid transparent;
   border-radius: 999px;
   padding: 6px 14px 7px;
-  transition: background .14s, border-color .14s, color .14s;
+  transition: background .14s, border-color .14s, color .14s, filter .35s;
 }
 .rmtoggle[aria-pressed="true"] {
   color: var(--espresso-900);
@@ -285,6 +285,25 @@
 .rmtoggle[aria-pressed="true"]:hover { border-color: rgba(var(--brown-rgb), .45); }
 .rmtoggle:focus-visible {
   outline: none; box-shadow: 0 0 0 3px rgba(var(--gold-rgb), .55);
+}
+
+/* A chip is a swatch of what the map is drawing, so it follows the map
+   into the dormant state. Otherwise the bar advertises a gold the map is
+   not currently showing, and the chip stops being a sample of anything.
+   Both steps of the map's own wake-up are mirrored: the half-lift on
+   hovering the frame, and full colour once it is live. */
+.rangemap:has(.rangemap__frame:not(.is-live)) .rmtoggle[aria-pressed="true"] {
+  filter: saturate(.18) contrast(.92) brightness(1.03);
+}
+.rangemap:has(.rangemap__frame:not(.is-live):hover) .rmtoggle[aria-pressed="true"] {
+  filter: saturate(.5) contrast(.96) brightness(1.01);
+}
+/* The chips themselves stay live the whole time, so pointing at one
+   brings its colour back immediately -- a dormant chip is muted, not
+   disabled, and it has to say so under the pointer. */
+.rangemap:has(.rangemap__frame:not(.is-live)) .rmtoggle:hover,
+.rangemap:has(.rangemap__frame:not(.is-live)) .rmtoggle:focus-visible {
+  filter: none;
 }
 
 .rangemap__readout {

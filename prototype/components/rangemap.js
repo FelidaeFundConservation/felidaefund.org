@@ -49,6 +49,10 @@
   const wake = () => frame && frame.classList.add('is-live');
   stage.addEventListener('pointerdown', wake);
   stage.addEventListener('focus', wake);
+  // Switching a band is taking hold of it too: the point of the click is
+  // to see what changes on the map, which is no good through the dormant
+  // filter.
+  map.querySelectorAll('.rmtoggle').forEach(b => b.addEventListener('click', wake));
   map.querySelectorAll('.rmzoom').forEach(b => b.addEventListener('focus', wake));
 
   const base = (svg.dataset.base || '0 0 1000 1000').split(/\s+/).map(Number);
