@@ -519,12 +519,30 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
    already seen. Flex, not an auto-fit grid: these pack from the left at
    an even rhythm and stop, rather than stretching to fill a width they
    do not need. */
+/* A fixed column rhythm rather than flex packing. Two ranks of unequal
+   counts -- two facts above, three below -- packed left on their own
+   widths started at three different x positions in each row, which reads
+   as carelessness rather than as two ranks of one block. Fixed tracks
+   put every figure on a shared column while still stopping where the
+   facts stop, instead of stretching to fill the panel. */
 .facts__grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px 38px;
-  padding: 24px 0 26px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(0, 150px));
+  gap: 20px 24px;
+  padding: 20px 0 0;
 }
+/* Three ranks, not six equal facts. Status is what the page is for, so
+   it leads on its own line. Lifespan and weight are the two figures a
+   reader actually carries away. The three dimensions are reference --
+   they belong on the page, but nobody arrives wanting the tail length,
+   so they follow at a smaller size in a quieter colour. */
+.facts__grid--minor {
+  gap: 16px 24px;
+  padding: 14px 0 24px;
+}
+.facts__grid--minor .fact__value { font-size: 17px; color: var(--brown-700); }
+.facts__grid--minor .fact__unit,
+.facts__grid--minor .fact__label { font-size: 12.5px; }
 .fact {
   display: flex;
   flex-direction: column;
@@ -597,6 +615,10 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
    value, then label -- and the IUCN chip stands in for the figure, so
    it reads as the first cell of the row rather than a different kind of
    thing bolted to the front. */
+.fact--status {
+  padding: 22px 0 18px;
+  border-bottom: 1px solid rgba(var(--brown-rgb), .22);
+}
 .fact--status .iucn__track {
   display: inline-flex;
   align-items: center;
@@ -708,7 +730,10 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   /* The row wraps to three lines here, so the figures come down a size to
      keep the block from taking over the screen, and the gaps tighten to
      hold the wrapped rows together as one group. */
-  .facts__grid { gap: 15px 22px; padding: 18px 0 20px; }
+  .facts__grid { gap: 15px 18px; padding: 16px 0 0; }
+  .facts__grid--minor { gap: 13px 18px; padding: 12px 0 18px; }
+  .facts__grid--minor .fact__value { font-size: 16px; }
+  .fact--status { padding: 18px 0 15px; }
   .fact__value { font-size: 19px; }
   .fact--status .fact__num { font-size: 19px; }
   .fact__unit, .fact__label { font-size: 12.5px; }
