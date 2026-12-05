@@ -540,10 +540,15 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   align-items: baseline;
   gap: 5px;
   font-family: var(--font-display);
-  font-size: 30px;
+  /* Under the H2 it sits beneath (24.6px), not over it. At 30px with
+     negative tracking these were the heaviest thing in the column --
+     same family and weight as the headings, bigger than the section
+     title, so a measurement was outranking the heading in the heading's
+     own voice. 21px still gives the figure a 1.55x jump on its label,
+     which is all the format needs. */
+  font-size: 21px;
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: -.015em;
+  line-height: 1.05;
   color: var(--espresso-900);
   overflow-wrap: break-word;
 }
@@ -597,7 +602,7 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   align-items: center;
   gap: 9px;
 }
-.fact--status .fact__num { font-size: 30px; }
+.fact--status .fact__num { font-size: 21px; }
 .fact--status .fact__source { margin-top: 1px; }
 
 /* The IUCN Red List's own category colours, used as published, so the
@@ -704,8 +709,8 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
      keep the block from taking over the screen, and the gaps tighten to
      hold the wrapped rows together as one group. */
   .facts__grid { gap: 15px 22px; padding: 18px 0 20px; }
-  .fact__value { font-size: 23px; }
-  .fact--status .fact__num { font-size: 23px; }
+  .fact__value { font-size: 19px; }
+  .fact--status .fact__num { font-size: 19px; }
   .fact__unit, .fact__label { font-size: 12.5px; }
   .iucn__step[aria-current="true"] { padding: 4px 10px 5px; font-size: 11.5px; }
   .fact--project { gap: 11px; }
