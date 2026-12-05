@@ -581,6 +581,11 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
 /* Sentence case, not the old micro-caps eyebrow. An eyebrow announces
    what is coming; this one names what is already above it. */
 .fact__label {
+  /* Pushed to the foot of the cell so the labels across a rank sit on one
+     line even when a cell carries a qualifier above its label. Without
+     it, "Lifespan" dropped a line below "Weight" and the rank lost its
+     baseline. */
+  margin-top: auto;
   font-family: var(--font-display);
   font-size: 13.5px;
   font-weight: 500;
@@ -589,12 +594,29 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   color: var(--brown-400);
 }
 
+/* A note qualifies the figure, so it sits with the figure, above the
+   label -- "12-14 yrs / in the wild" is the whole statement and the
+   label only names it. Tucked under the number rather than spaced off
+   it, so it reads as part of the value and every cell still ends on its
+   label. The citation is the exception and stays last: it is provenance
+   for the fact, not a qualifier of the number. */
 .fact__note {
+  /* Bound to the figure, not floating between it and the label. On the
+     shared line it would otherwise sit level with "Weight" and read as
+     this cell's label, with the real label dangling underneath. Closed
+     up against the number and set in the body italic, it reads as part
+     of the value; the label keeps the display face and the clear gap. */
+  margin-top: -4px;
+  margin-bottom: 3px;
   font-family: var(--font-body);
+  font-style: italic;
   font-size: 12.5px;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--brown-400);
 }
+/* The citation is provenance, not a qualifier: upright, and it stays
+   last in the cell. */
+.fact__source { font-style: normal; margin-top: 0; margin-bottom: 0; }
 
 /* The source is a citation, not a caption: it has to look clickable
    without competing with the status word above it. Underline on hover
