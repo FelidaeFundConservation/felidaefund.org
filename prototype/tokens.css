@@ -4,7 +4,7 @@
 :root {
   /* Golds */
   --gold-500: #c4963a;
-  --gold-400: #d7b765;  /* primary: buttons, eyebrows, stats */
+  --gold-400: #d7be73;  /* primary: buttons, eyebrows, stats. 2021 brand book #D7BE73 */
   --gold-300: #e4ca8a;
   --gold-200: #efddb0;  /* unused */
   --gold-100: #f8f0d6;  /* tinted panels */
@@ -67,7 +67,7 @@
   --shadow-lg: 0 12px 40px rgba(31,18,4,.12);
 
   /* Channels for translucent tints. Keep in sync with the hex values above. */
-  --gold-rgb:  215,183,101;   /* --gold-400 */
+  --gold-rgb:  215,190,115;   /* --gold-400 */
   --cream-rgb: 255,251,240;   /* --cream-100 */
   --brown-rgb: 129,78,18;     /* --brown-700 */
   --ink-rgb:   20,10,2;       /* deep shade, darker than espresso-900 */

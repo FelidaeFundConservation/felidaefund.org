@@ -12,17 +12,17 @@
 
   <script>document.documentElement.classList.add('js');</script>
 
-  <link rel="stylesheet" href="tokens.css?v=136" />
+  <link rel="stylesheet" href="tokens.css?v=148" />
   <link rel="stylesheet" href="base.css?v=136" />
   <link rel="stylesheet" href="components.css?v=136" />
-  <link rel="stylesheet" href="rangemap.css?v=136" />
-  <link rel="stylesheet" href="page.css?v=136" />
+  <link rel="stylesheet" href="rangemap.css?v=149" />
+  <link rel="stylesheet" href="page.css?v=160" />
 
   <script src="components/site-nav.js?v=136"></script>
   <script src="components/site-footer.js?v=136"></script>
   <script src="components/site-donate.js?v=136"></script>
-  <script src="components/rangemap.js?v=136" defer></script>
-  <script src="components/page.js?v=136" defer></script>
+  <script src="components/rangemap.js?v=143" defer></script>
+  <script src="components/page.js?v=143" defer></script>
 </head>
 
 <body style="--page-accent: var(--project-tsavo)" data-ported="joomla">
@@ -91,11 +91,11 @@
               <a class="fact__note fact__source" href="https://www.iucnredlist.org/species/219/259025524" target="_blank" rel="noopener">IUCN Red List<span class="sr-only">(opens in a new tab)</span></a>
             </div>
 
+
             <div class="facts__grid">
 
               <div class="fact">
-                <span class="fact__value"><span class="fact__num">12&ndash;14</span><span class="fact__unit">yrs</span></span>
-                <span class="fact__note">in the wild</span>
+                <span class="fact__value"><span class="fact__num">12&ndash;14</span><span class="fact__unit">yrs</span><span class="fact__note">in the wild</span></span>
                 <span class="fact__label">Lifespan</span>
               </div>
 
@@ -316,9 +316,7 @@
                 </g>
               </svg>
               </div>
-              <p class="rangemap__cue" aria-hidden="true"><span class="rangemap__cue-pill">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><path d="m9 6 3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>
-                  Drag to explore the distribution</span></p>
+              <p class="rangemap__cue" aria-hidden="true"><span class="rangemap__cue-pill">Drag to explore the distribution</span></p>
               <div class="rangemap__scale" aria-hidden="true" data-kmpu="8.485363">
                 <span class="rangemap__scale-bar"></span><span class="rangemap__scale-label"></span>
               </div>
@@ -351,12 +349,30 @@
 
     </section>
 
-        <nav class="spnav" aria-label="More species">
+        <nav class="morecats" aria-label="More wild cats">
         <div class="container">
-          <div class="spnav__inner">
-            <a class="spnav__slot spnav__slot--prev" href="species-caracal.html" rel="prev"><span class="spnav__media"><img src="https://felidaefund.org/media/cache/autosized/images/species/thumbs/caracal-256.webp" alt="" loading="lazy" width="256" height="256" /></span><span class="spnav__text"><span class="spnav__label">&larr; Previous</span><span class="spnav__name">Caracal</span></span></a>
-            <a class="spnav__slot spnav__slot--next" href="species-chinese-desert-cat.html" rel="next"><span class="spnav__text"><span class="spnav__label">&rarr; Next</span><span class="spnav__name">Chinese Desert Cat</span></span><span class="spnav__media"><img src="https://felidaefund.org/media/cache/autosized/images/species/thumbs/chinese-desert-cat-256.webp" alt="" loading="lazy" width="256" height="256" /></span></a>
+          <div class="morecats__group">
+          <div class="morecats__head">
+            <h2 class="morecats__title">Cats in Africa</h2>
           </div>
+          <ul class="morecats__list">
+            <li><a class="morecats__item" href="species-leopard.html"><span class="morecats__media"><img src="https://felidaefund.org/media/cache/autosized/images/species/thumbs/leopard-154.webp" alt="" loading="lazy" width="154" height="154" /></span><span class="morecats__text"><span class="morecats__name">Leopard</span><span class="morecats__meta">Vulnerable</span></span><svg class="morecats__chev" width="8" height="13" viewBox="0 0 8 13" fill="none" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="morecats__item" href="species-black-footed-cat.html"><span class="morecats__media"><img src="https://felidaefund.org/media/cache/autosized/images/species/thumbs/black-footed-cat-100.webp" alt="" loading="lazy" width="100" height="100" /></span><span class="morecats__text"><span class="morecats__name">Black-footed Cat</span><span class="morecats__meta">Vulnerable</span></span><svg class="morecats__chev" width="8" height="13" viewBox="0 0 8 13" fill="none" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="morecats__item" href="species-african-asian-wildcat.html"><span class="morecats__media"><img src="https://felidaefund.org/media/cache/autosized/images/species/thumbs/african-asian-wildcat-154.webp" alt="" loading="lazy" width="154" height="154" /></span><span class="morecats__text"><span class="morecats__name">African-Asian Wildcat</span><span class="morecats__meta">Least Concern</span></span><svg class="morecats__chev" width="8" height="13" viewBox="0 0 8 13" fill="none" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+          </div>
+
+          <div class="morecats__group">
+          <div class="morecats__head">
+            <h2 class="morecats__title">See also</h2>
+          </div>
+          <ul class="morecats__list">
+            <li><a class="morecats__item" href="species-european-wildcat.html"><span class="morecats__media"><img src="https://felidaefund.org/media/cache/autosized/images/species/thumbs/european-wildcat-50.webp" alt="" loading="lazy" width="50" height="50" /></span><span class="morecats__text"><span class="morecats__name">European Wildcat</span><span class="morecats__meta">Europe</span></span><svg class="morecats__chev" width="8" height="13" viewBox="0 0 8 13" fill="none" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="morecats__item" href="species-ocelot.html"><span class="morecats__media"><img src="https://felidaefund.org/media/cache/autosized/images/species/thumbs/ocelot-154.webp" alt="" loading="lazy" width="154" height="154" /></span><span class="morecats__text"><span class="morecats__name">Ocelot</span><span class="morecats__meta">The Americas</span></span><svg class="morecats__chev" width="8" height="13" viewBox="0 0 8 13" fill="none" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="morecats__item" href="species-domestic-cat.html"><span class="morecats__media"><img src="https://felidaefund.org/media/cache/autosized/images/species/thumbs/domestic-cat-256.webp" alt="" loading="lazy" width="256" height="256" /></span><span class="morecats__text"><span class="morecats__name">Domestic Cat</span><span class="morecats__meta">Worldwide</span></span><svg class="morecats__chev" width="8" height="13" viewBox="0 0 8 13" fill="none" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+          </div>
+          <p class="morecats__foot"><a class="morecats__all" href="learn-cats.html">All 40 wild cat species <span aria-hidden="true">&rarr;</span></a></p>
         </div>
       </nav>
     <section class="support">

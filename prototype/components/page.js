@@ -66,6 +66,27 @@ document.querySelectorAll('.cta__amounts').forEach(group => {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const behavior = () => (still.matches ? 'auto' : 'smooth');
 
+  // ── Back to top ────────────────────────────────────────────────────
+  // Desktop only. Under 1040px the jump pill already sits bottom-centre
+  // and its sheet opens with "Top of page", so a second fixed control
+  // there would be two pieces of chrome over the photography doing one
+  // job. The breadcrumb scrolls away and never returns, which is what
+  // this replaces.
+  const top = document.createElement('button');
+  top.type = 'button';
+  top.className = 'totop';
+  top.setAttribute('aria-label', 'Back to top of page');
+  top.innerHTML =
+    '<svg width="13" height="8" viewBox="0 0 13 8" fill="none" aria-hidden="true">' +
+      '<path d="M1.5 6.5 6.5 1.5 11.5 6.5" stroke="currentColor" stroke-width="1.7" ' +
+      'stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</svg>';
+  top.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: behavior() });
+    document.querySelector('.breadcrumb a, .toc a, h1')?.focus?.();
+  });
+  document.body.appendChild(top);
+
   const jump = document.createElement('div');
   jump.className = 'jump';
   jump.innerHTML =
@@ -166,6 +187,7 @@ document.querySelectorAll('.cta__amounts').forEach(group => {
     // use here: it is measured from the offset parent, not the page.
     const firstTop = targets[0].el.getBoundingClientRect().top + window.scrollY;
     jump.classList.toggle('is-ready', window.scrollY > firstTop - navH - 160);
+    top.classList.toggle('is-ready', window.scrollY > firstTop - navH - 160);
   };
   const queue = () => { if (!frame) frame = requestAnimationFrame(mark); };
 

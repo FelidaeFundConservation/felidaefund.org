@@ -506,10 +506,13 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
    dashboard dropped into an article. Hairlines frame the block, type
    scale carries the hierarchy, and the only fills left are the IUCN
    category colours, which are data. */
+/* No rules at all. The panel used to carry four horizontal lines inside
+   half a screen -- its own top and bottom, the status divider and the
+   project row's. Spacing groups it instead: a wide gap opens the panel,
+   a wider one closes it, and the ranks inside sit closer to each other
+   than any of them does to the prose. */
 .facts {
-  margin: 30px 0 34px;
-  border-top: 1px solid rgba(var(--brown-rgb), .28);
-  border-bottom: 1px solid rgba(var(--brown-rgb), .28);
+  margin: 38px 0 44px;
 }
 
 /* The number leads and the label sits under it, the way a trail header
@@ -529,7 +532,8 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(0, 150px));
   gap: 20px 24px;
-  padding: 20px 0 0;
+  /* Carries the separation the status divider used to provide. */
+  padding: 26px 0 0;
 }
 /* Three ranks, not six equal facts. Status is what the page is for, so
    it leads on its own line. Lifespan and weight are the two figures a
@@ -582,9 +586,7 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
    what is coming; this one names what is already above it. */
 .fact__label {
   /* Pushed to the foot of the cell so the labels across a rank sit on one
-     line even when a cell carries a qualifier above its label. Without
-     it, "Lifespan" dropped a line below "Weight" and the rank lost its
-     baseline. */
+     line even when a cell carries a qualifier above its label. */
   margin-top: auto;
   font-family: var(--font-display);
   font-size: 13.5px;
@@ -601,13 +603,11 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
    label. The citation is the exception and stays last: it is provenance
    for the fact, not a qualifier of the number. */
 .fact__note {
-  /* Bound to the figure, not floating between it and the label. On the
-     shared line it would otherwise sit level with "Weight" and read as
-     this cell's label, with the real label dangling underneath. Closed
-     up against the number and set in the body italic, it reads as part
-     of the value; the label keeps the display face and the clear gap. */
-  margin-top: -4px;
-  margin-bottom: 3px;
+  /* Sits inside the figure row, right after the unit, so "12-14 yrs in
+     the wild" reads as one statement the way "80-140 lbs" does. It used
+     to be a separate line under the figure, which put it level with the
+     neighbouring cell's label and made it read as a label itself. */
+  margin: 0;
   font-family: var(--font-body);
   font-style: italic;
   font-size: 12.5px;
@@ -638,8 +638,7 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
    it reads as the first cell of the row rather than a different kind of
    thing bolted to the front. */
 .fact--status {
-  padding: 22px 0 18px;
-  border-bottom: 1px solid rgba(var(--brown-rgb), .22);
+  padding: 0;
 }
 .fact--status .iucn__track {
   display: inline-flex;
@@ -700,21 +699,35 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   flex-direction: row;
   align-items: center;
   gap: 14px;
-  /* Tertiary: an onward route, not a fact and not a CTA. It closes the
-     panel, so its rule is the panel's own bottom edge. */
+  /* Tertiary: an onward route, not a fact and not a CTA. It had a rule
+     of its own on top, which boxed it between that and the panel's
+     bottom edge and made a panel that already carries three dividers
+     read as ruled paper. The row now rests on the panel's own bottom
+     edge and earns a chip only when you point at it: nothing at rest,
+     a target when it is one. */
   background: transparent;
   border: 0;
-  border-top: 1px solid rgba(var(--brown-rgb), .22);
-  border-radius: 0;
-  padding: 16px 0;
-  margin-top: 0;
+  border-radius: var(--r-md);
+  /* Asymmetric on purpose. The left inset is cancelled by the negative
+     margin so the logo lines up with the figures above; the right side
+     gets more room because the arrow is the only thing out there and it
+     sat on the chip's rounded corner. */
+  padding: 15px 26px 15px 13px;
+  margin: 4px -13px 2px;
   text-decoration: none;
-  transition: background .15s, border-color .15s;
+  transition: background .15s;
 }
 /* The whole cell is the link, so suppress the .prose underline on the title. */
 .prose .fact--project, .prose .fact--project:hover { text-decoration: none; }
 .fact--project .fact__value { color: var(--espresso-900); }
-.fact--project:hover { background: transparent; border-top-color: rgba(var(--brown-rgb), .32); }
+.fact--project:hover { background: var(--gold-100); }
+.fact--project:focus-visible {
+  outline: none;
+  background: var(--gold-100);
+  box-shadow: 0 0 0 3px rgba(var(--gold-rgb), .55);
+}
+.fact--project .fact__arrow { transition: transform .15s; }
+.fact--project:hover .fact__arrow { transform: translateX(3px); }
 .fact--project:hover .fact__value { color: var(--brown-700); }
 .fact--project > span:not(.fact__icon):not(.fact__arrow) {
   display: flex;
@@ -752,10 +765,10 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   /* The row wraps to three lines here, so the figures come down a size to
      keep the block from taking over the screen, and the gaps tighten to
      hold the wrapped rows together as one group. */
-  .facts__grid { gap: 15px 18px; padding: 16px 0 0; }
+  .facts__grid { gap: 15px 18px; padding: 20px 0 0; }
   .facts__grid--minor { gap: 13px 18px; padding: 12px 0 18px; }
   .facts__grid--minor .fact__value { font-size: 16px; }
-  .fact--status { padding: 18px 0 15px; }
+  .fact--status { padding: 0; }
   .fact__value { font-size: 19px; }
   .fact--status .fact__num { font-size: 19px; }
   .fact__unit, .fact__label { font-size: 12.5px; }
@@ -833,6 +846,156 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   .spnav__media { width: 54px; height: 54px; }
   .spnav__name { font-size: 16px; }
 }
+
+/* ── Back to top ──────────────────────────────────────────────────────
+   The breadcrumb is the only way out of a species page and it scrolls
+   away in the first screen. This brings the reader back to it. Desktop
+   only: the jump pill owns the bottom of the screen under 1040px and
+   already offers "Top of page". 44px square, comfortably over the 24px
+   WCAG 2.2 minimum, and held back until the reader is into the article
+   so it never covers the hero. */
+
+.totop { display: none; }
+
+@media (min-width: 1041px) {
+  .totop {
+    display: flex; align-items: center; justify-content: center;
+    position: fixed; z-index: 900;
+    right: 24px; bottom: 24px;
+    width: 44px; height: 44px;
+    /* Frosted rather than solid: it floats over the reader's column for
+       most of the page and a filled dark disc competes with the
+       photography. Not fully transparent, because it also crosses the
+       dark support band and footer, where a bare chevron disappears. */
+    color: var(--brown-800);
+    background: rgba(var(--cream-rgb), .62);
+    -webkit-backdrop-filter: blur(10px) saturate(1.15);
+    backdrop-filter: blur(10px) saturate(1.15);
+    border: 1px solid rgba(var(--brown-rgb), .20);
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(var(--brown-rgb), .10);
+    opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: opacity .22s, transform .22s, background .14s;
+  }
+  .totop.is-ready { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .totop:hover {
+    background: rgba(var(--cream-rgb), .95);
+    border-color: rgba(var(--brown-rgb), .40);
+    color: var(--espresso-900);
+  }
+  .totop:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--cream-100), 0 0 0 6px var(--brown-700);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .totop { transition: none; }
+}
+
+/* ── More cats of this continent ──────────────────────────────────────
+   Replaces the old previous/next pair. That pair was ordered
+   alphabetically, so the cheetah sat between the caracal and the Chinese
+   desert cat: three animals sharing nothing but a letter. Physical
+   adjacency implies kinship and delivered coincidence, which teaches a
+   reader the links aren't worth following. Continent is a grouping
+   non-experts already hold in their heads, and three picks ordered by
+   page views put the slots where readers actually go. */
+
+.morecats {
+  border-top: 1px solid rgba(var(--brown-rgb), .16);
+  padding: 34px 0 54px;
+}
+/* Two groups: this continent, then a cross-continent "See also". The
+   second group's meta names a place rather than a status, because its
+   job is to say "elsewhere in the world", not "how threatened". */
+.morecats__group + .morecats__group { margin-top: 26px; }
+
+.morecats__head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 18px; flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+.morecats__title {
+  margin: 0;
+  font-family: var(--font-display); font-size: 20px; font-weight: 700;
+  line-height: 1.2; color: var(--espresso-900);
+}
+.morecats__all {
+  font-family: var(--font-display); font-size: 13px; font-weight: 600;
+  color: var(--brown-700); text-decoration: underline;
+  text-decoration-color: rgba(var(--brown-rgb), .3);
+  text-underline-offset: 3px;
+}
+.morecats__all:hover { color: var(--espresso-900); text-decoration-color: currentColor; }
+/* The index link closes the whole block rather than sitting on the first
+   heading: it is the catch-all after both groups, not a property of one. */
+.morecats__foot {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(var(--brown-rgb), .14);
+}
+
+.morecats__list {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  margin: 0; padding: 0; list-style: none;
+}
+.morecats__list li { margin: 0; }
+
+.morecats__item {
+  display: flex; align-items: center; gap: 14px; min-width: 0; height: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(var(--brown-rgb), .16);
+  border-radius: var(--r-md);
+  background: transparent;
+  text-decoration: none;
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+}
+.prose .morecats__item, .morecats__item:hover { text-decoration: none; }
+.morecats__item:hover {
+  border-color: rgba(var(--gold-rgb), .42);
+  box-shadow: 0 0 0 1px rgba(var(--gold-rgb), .10),
+              0 4px 14px rgba(var(--gold-rgb), .14),
+              0 14px 40px -6px rgba(var(--brown-rgb), .14);
+  transform: translateY(-1px);
+}
+.morecats__item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--gold-rgb), .55);
+}
+.morecats__media {
+  width: 62px; height: 62px; flex: none;
+  border-radius: 50%; overflow: hidden;
+  background: var(--cream-200);
+  border: 1px solid rgba(var(--gold-rgb), .3);
+}
+.morecats__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.morecats__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.morecats__name {
+  font-family: var(--font-body); font-size: 18px; line-height: 1.25;
+  color: var(--espresso-900);
+}
+/* Conservation status rather than a generic category label. Two Least
+   Concern beside one Vulnerable says something a bare list of names
+   cannot, and it echoes the status block at the top of the page. */
+.morecats__meta {
+  font-family: var(--font-display); font-size: 12.5px; font-weight: 500;
+  color: var(--brown-400);
+}
+.morecats__chev { margin-left: auto; flex: none; color: var(--brown-400); }
+.morecats__item:hover .morecats__chev { color: var(--brown-700); }
+
+@media (max-width: 860px) {
+  .morecats__list { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 620px) {
+  .morecats { padding: 28px 0 40px; }
+  .morecats__title { font-size: 18px; }
+  .morecats__media { width: 54px; height: 54px; }
+  .morecats__name { font-size: 16px; }
+}
+
 
 /* ─── Species call to action ────────────────────────────────────────
    The ask used to be three paragraphs at the end of the Threats section
