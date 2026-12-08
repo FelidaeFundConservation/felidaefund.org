@@ -515,24 +515,17 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   margin: 38px 0 44px;
 }
 
-/* The number leads and the label sits under it, the way a trail header
-   or a spec sheet does it. Reading down a column gives you the figure
-   first and what it measures second, which is the order you actually
-   want them in -- the label is only there to name a number you have
-   already seen. Flex, not an auto-fit grid: these pack from the left at
-   an even rhythm and stop, rather than stretching to fill a width they
-   do not need. */
-/* A fixed column rhythm rather than flex packing. Two ranks of unequal
-   counts -- two facts above, three below -- packed left on their own
-   widths started at three different x positions in each row, which reads
-   as carelessness rather than as two ranks of one block. Fixed tracks
-   put every figure on a shared column while still stopping where the
-   facts stop, instead of stretching to fill the panel. */
-/* One grid, two ranks, four columns. The status owns column one across
-   both rows -- the category on the top rank, its citation on the bottom
-   -- so the figures read as a single table rather than three stacked
-   blocks. Column one is wider than the rest because "VU Vulnerable"
-   measures 161px and the figures need only 150. */
+/* ── Species facts ────────────────────────────────────────────────
+   One grid, two ranks, four columns. The number leads and the label
+   sits under it, the way a spec sheet does it: reading down a column
+   gives you the figure first and what it measures second.
+
+   Fixed tracks rather than auto-fit or flex packing. The two ranks hold
+   unequal counts -- status plus two figures above, three dimensions
+   below -- and packing each row on its own widths started them at
+   different x positions, which read as carelessness rather than as two
+   ranks of one block. Column one is wider than the rest because
+   "VU Vulnerable" measures 161px and the figures need only 150. */
 .facts__grid {
   display: grid;
   grid-template-columns: 175px repeat(3, minmax(0, 150px));
@@ -547,25 +540,21 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
 .facts__grid > .fact--minor:nth-of-type(6) { grid-column: 3; grid-row: 2; }
 .facts__grid > .fact--minor:nth-of-type(7) { grid-column: 4; grid-row: 2; }
 
-/* The citation is the status's label. It shares the status's cell row and
-   is pinned to the foot of it, so it lands on the same line as "Weight"
-   and "Lifespan" and sits the same 4px under "Vulnerable" as those sit
-   under their figures. Bottom-aligning beats a negative margin here: the
-   gap stays right if the type sizes ever change. */
-.fact--cite { justify-content: flex-start; }
-/* line-height 1.2 matches the label's box. The link's default 1.5 made
-   its box 4px taller than a label's, so pinning it to the cell foot put
-   its text 4px high and closed the gap to nothing. */
+/* The citation is the status's label: it shares the status's cell and is
+   pinned to the foot of it, so it lands on the same line as "Weight" and
+   "Lifespan" and sits the same 4px under "Vulnerable" as those sit under
+   their figures. Bottom-aligning beats a negative margin here, since the
+   gap stays right if the type sizes ever change -- but only once the
+   link's line-height matches a label's box. At the inherited 1.5 it was
+   4px taller, which pushed its text up and closed the gap to nothing. */
 .fact--cite .fact__source { font-size: 13px; line-height: 1.2; }
 
-/* Secondary rank: smaller figures, same columns. */
+/* The lower rank is reference, not headline. Lifespan and weight are the
+   figures a reader carries away; nobody arrives wanting the tail length,
+   so the dimensions follow at a smaller size in a quieter colour. */
 .fact--minor .fact__value { font-size: 17px; color: var(--brown-700); }
 .fact--minor .fact__unit,
 .fact--minor .fact__label { font-size: 12.5px; }
-/* Two ranks, not six equal facts. Lifespan and weight are the figures a
-   reader actually carries away. The three dimensions are reference --
-   they belong on the page, but nobody arrives wanting the tail length,
-   so they sit on the lower rank at a smaller size in a quieter colour. */
 .fact {
   display: flex;
   flex-direction: column;
@@ -633,16 +622,12 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   line-height: 1.4;
   color: var(--brown-400);
 }
-/* The citation is provenance, not a qualifier: upright, and it stays
-   last in the cell. */
-.fact__source { font-style: normal; margin-top: 0; margin-bottom: 0; }
-
 /* The source is a citation, not a caption: it has to look clickable
    without competing with the status word above it. Underline on hover
-   only, so the resting panel stays quiet. */
+   only, so the resting panel stays quiet. Upright, because it is
+   provenance rather than the qualifier .fact__note sets in italic. */
 .fact__source {
-  display: inline-block;
-  width: fit-content;
+  font-style: normal;
   color: var(--brown-700);
   text-decoration: underline;
   text-decoration-color: rgba(var(--brown-rgb), .3);
@@ -652,10 +637,10 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
 .fact__source:hover { color: var(--brown-600); text-decoration-color: currentColor; }
 
 /* ── Conservation status ───────────────────────────────────────────
-   The one fact with no number. It keeps the same shape as the rest --
-   value, then label -- and the IUCN chip stands in for the figure, so
-   it reads as the first cell of the row rather than a different kind of
-   thing bolted to the front. */
+   The one fact with no number. The IUCN chip stands in for the figure
+   and the citation stands in for the label, so it keeps the same shape
+   as the cells beside it and reads as the first of the row rather than
+   a different kind of thing bolted to the front. */
 .fact--status {
   padding: 0;
 }
@@ -671,7 +656,6 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
   gap: 9px;
 }
 .fact--status .fact__num { font-size: 21px; }
-.fact--status .fact__source { margin-top: 1px; }
 
 /* The IUCN Red List's own category colours, used as published, so the
    ramp reads the same here as on redlist.org. --fg is the text colour
@@ -782,17 +766,18 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
 }
 .fact--project:hover .fact__arrow { transform: translateX(3px); }
 
+/* Three columns fit here, four do not, so the tail length drops to a
+   rank of its own under the other two dimensions. */
 @media (max-width: 820px) {
-  .facts__grid { gap: 18px 24px; grid-template-columns: 165px repeat(2, minmax(0, 140px)); }
+  .facts__grid { grid-template-columns: 165px repeat(2, minmax(0, 140px)); }
   .facts__grid > .fact--minor:nth-of-type(7) { grid-column: 2; grid-row: 3; }
 }
 
 @media (max-width: 560px) {
-  /* The row wraps to three lines here, so the figures come down a size to
-     keep the block from taking over the screen, and the gaps tighten to
-     hold the wrapped rows together as one group. */
-  /* Four columns will not fit a phone. The explicit placement is
-     dropped and the cells flow in document order, two across. */
+  /* Four columns will not fit a phone, so the explicit placement is
+     dropped and the cells flow in document order, two across. The
+     figures come down a size and the gaps tighten to hold the wrapped
+     rows together as one group. */
   .facts__grid {
     gap: 15px 18px; padding: 20px 0 0;
     grid-template-columns: repeat(auto-fill, minmax(0, 150px));
@@ -803,11 +788,10 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
      a phone and forced a third track 103px wide against a status that
      needs 143. */
   .facts__grid > .fact.fact { grid-column: auto; grid-row: auto; }
-  /* The cells flow two across here, so the citation sits beside the
-     status rather than inside its column. Nothing to pin it to. */
+  /* The citation now sits beside the status rather than inside its
+     column, so there is nothing to pin it to. */
   .facts__grid > .fact--cite { align-self: auto; }
   .fact--minor .fact__value { font-size: 16px; }
-  .fact--status { padding: 0; }
   .fact__value { font-size: 19px; }
   .fact--status .fact__num { font-size: 19px; }
   .fact__unit, .fact__label { font-size: 12.5px; }
