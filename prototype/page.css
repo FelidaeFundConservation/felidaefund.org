@@ -528,25 +528,44 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
    as carelessness rather than as two ranks of one block. Fixed tracks
    put every figure on a shared column while still stopping where the
    facts stop, instead of stretching to fill the panel. */
+/* One grid, two ranks, four columns. The status owns column one across
+   both rows -- the category on the top rank, its citation on the bottom
+   -- so the figures read as a single table rather than three stacked
+   blocks. Column one is wider than the rest because "VU Vulnerable"
+   measures 161px and the figures need only 150. */
 .facts__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(0, 150px));
-  gap: 20px 24px;
-  /* Carries the separation the status divider used to provide. */
+  grid-template-columns: 175px repeat(3, minmax(0, 150px));
+  gap: 18px 24px;
   padding: 26px 0 0;
 }
-/* Three ranks, not six equal facts. Status is what the page is for, so
-   it leads on its own line. Lifespan and weight are the two figures a
+.facts__grid > .fact--status { grid-column: 1; grid-row: 1; }
+.facts__grid > .fact--cite   { grid-column: 1; grid-row: 1; align-self: end; }
+.facts__grid > .fact:nth-of-type(3) { grid-column: 2; grid-row: 1; }
+.facts__grid > .fact:nth-of-type(4) { grid-column: 3; grid-row: 1; }
+.facts__grid > .fact--minor:nth-of-type(5) { grid-column: 2; grid-row: 2; }
+.facts__grid > .fact--minor:nth-of-type(6) { grid-column: 3; grid-row: 2; }
+.facts__grid > .fact--minor:nth-of-type(7) { grid-column: 4; grid-row: 2; }
+
+/* The citation is the status's label. It shares the status's cell row and
+   is pinned to the foot of it, so it lands on the same line as "Weight"
+   and "Lifespan" and sits the same 4px under "Vulnerable" as those sit
+   under their figures. Bottom-aligning beats a negative margin here: the
+   gap stays right if the type sizes ever change. */
+.fact--cite { justify-content: flex-start; }
+/* line-height 1.2 matches the label's box. The link's default 1.5 made
+   its box 4px taller than a label's, so pinning it to the cell foot put
+   its text 4px high and closed the gap to nothing. */
+.fact--cite .fact__source { font-size: 13px; line-height: 1.2; }
+
+/* Secondary rank: smaller figures, same columns. */
+.fact--minor .fact__value { font-size: 17px; color: var(--brown-700); }
+.fact--minor .fact__unit,
+.fact--minor .fact__label { font-size: 12.5px; }
+/* Two ranks, not six equal facts. Lifespan and weight are the figures a
    reader actually carries away. The three dimensions are reference --
    they belong on the page, but nobody arrives wanting the tail length,
-   so they follow at a smaller size in a quieter colour. */
-.facts__grid--minor {
-  gap: 16px 24px;
-  padding: 14px 0 24px;
-}
-.facts__grid--minor .fact__value { font-size: 17px; color: var(--brown-700); }
-.facts__grid--minor .fact__unit,
-.facts__grid--minor .fact__label { font-size: 12.5px; }
+   so they sit on the lower rank at a smaller size in a quieter colour. */
 .fact {
   display: flex;
   flex-direction: column;
@@ -640,6 +659,12 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
 .fact--status {
   padding: 0;
 }
+/* The badge sits on the word's cap line, not its baseline. Baseline
+   alignment is right for a unit beside a figure, but the pill is a
+   block: on a baseline it dropped 2px and read as centred against
+   "Vulnerable" rather than ranged with it. */
+.fact--status .fact__value { align-items: flex-start; }
+
 .fact--status .iucn__track {
   display: inline-flex;
   align-items: center;
@@ -758,16 +783,30 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
 .fact--project:hover .fact__arrow { transform: translateX(3px); }
 
 @media (max-width: 820px) {
-  .facts__grid { gap: 18px 30px; }
+  .facts__grid { gap: 18px 24px; grid-template-columns: 165px repeat(2, minmax(0, 140px)); }
+  .facts__grid > .fact--minor:nth-of-type(7) { grid-column: 2; grid-row: 3; }
 }
 
 @media (max-width: 560px) {
   /* The row wraps to three lines here, so the figures come down a size to
      keep the block from taking over the screen, and the gaps tighten to
      hold the wrapped rows together as one group. */
-  .facts__grid { gap: 15px 18px; padding: 20px 0 0; }
-  .facts__grid--minor { gap: 13px 18px; padding: 12px 0 18px; }
-  .facts__grid--minor .fact__value { font-size: 16px; }
+  /* Four columns will not fit a phone. The explicit placement is
+     dropped and the cells flow in document order, two across. */
+  .facts__grid {
+    gap: 15px 18px; padding: 20px 0 0;
+    grid-template-columns: repeat(auto-fill, minmax(0, 150px));
+  }
+  /* The doubled class is deliberate. The placement rules above use
+     :nth-of-type, so they weigh (0,3,0); a plain `.facts__grid > .fact`
+     is (0,2,0) and loses, which left the cells pinned to columns 2-4 on
+     a phone and forced a third track 103px wide against a status that
+     needs 143. */
+  .facts__grid > .fact.fact { grid-column: auto; grid-row: auto; }
+  /* The cells flow two across here, so the citation sits beside the
+     status rather than inside its column. Nothing to pin it to. */
+  .facts__grid > .fact--cite { align-self: auto; }
+  .fact--minor .fact__value { font-size: 16px; }
   .fact--status { padding: 0; }
   .fact__value { font-size: 19px; }
   .fact--status .fact__num { font-size: 19px; }
