@@ -1254,3 +1254,26 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
 @media (prefers-reduced-motion: reduce) {
   .jump__fab, .jump__sheet, .jump__scrim, .jump__caret { transition: none; }
 }
+
+
+/* ── Project pages ─────────────────────────────────────────────────
+   Everything below is scoped to `.is-project`, the class on the body
+   of the eleven project pages. New project work goes here.
+
+   The scope is a guard rail, not decoration. Species and project
+   pages share this stylesheet and share real patterns -- .prose,
+   .support, .crumbs, .page-hero -- so an unscoped rule written while
+   looking at a project page lands on forty species pages too, and the
+   damage shows up weeks later on a page nobody was testing. Writing
+   project rules under .is-project makes that physically impossible.
+
+   The corollary matters as much: a change that belongs to a shared
+   pattern should NOT be scoped here. If the fix is right for .support
+   everywhere, edit .support in its own section above and accept that
+   it moves both page types. The point of the scope is to separate
+   accidental crossover from deliberate crossover, not to fork the
+   design system in two. When in doubt, ask whether a reader would
+   notice the two page types disagreeing; if they would, it is shared.
+
+   One class beats .is-project on specificity grounds, so these rules
+   win ties against the unscoped originals without !important. */
