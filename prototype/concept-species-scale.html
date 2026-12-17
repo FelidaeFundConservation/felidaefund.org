@@ -147,9 +147,13 @@
   padding: 12px 18px; border-top: 1px solid rgba(var(--gold-rgb), .5);
   background: rgba(var(--white-rgb), .55);
 }
+.c__ctl #hLabel { font-family: var(--font-body); font-size: 13.5px; color: var(--brown-800); }
 .c__ctl label { font-family: var(--font-body); font-size: 13.5px; color: var(--brown-800); }
+.c__hgt { display: inline-flex; align-items: baseline; gap: 5px; }
+.c__hgt[hidden] { display: none; }
+.c__suf { font-family: var(--font-body); font-size: 13px; color: var(--brown-400); margin-right: 4px; }
 .c__ctl input[type="number"] {
-  width: 76px; font-family: var(--font-display); font-weight: 600; font-size: 15px;
+  width: 58px; font-family: var(--font-display); font-weight: 600; font-size: 15px;
   color: var(--espresso-900); background: var(--white);
   border: 1px solid rgba(var(--brown-rgb), .35); border-radius: var(--r-sm);
   padding: 6px 8px; -moz-appearance: textfield;
@@ -331,10 +335,23 @@
                 </div>
 
                 <div class="c__ctl">
-                  <label for="hIn">Your height</label>
-                  <input type="number" id="hIn" min="24" max="96" step="0.5" value="69" aria-describedby="hHint" />
+                  <span id="hLabel">Your height</span>
+                  <!-- Feet and inches as two fields, not one box of total
+                       inches. Asking for 69 beside a caption reading 5'9"
+                       invites someone to type 59, and nobody states their
+                       height in inches anyway. -->
+                  <span class="c__hgt" id="gImp">
+                    <input type="number" id="hFt" min="2" max="8" step="1" value="5" aria-label="Your height, feet" aria-describedby="hHint" />
+                    <span class="c__suf">ft</span>
+                    <input type="number" id="hInch" min="0" max="11" step="1" value="9" aria-label="Your height, inches" aria-describedby="hHint" />
+                    <span class="c__suf">in</span>
+                  </span>
+                  <span class="c__hgt" id="gMet" hidden>
+                    <input type="number" id="hCm" min="60" max="245" step="1" value="175" aria-label="Your height, centimetres" aria-describedby="hHint" />
+                    <span class="c__suf">cm</span>
+                  </span>
                   <span class="c__units" role="group" aria-label="Height units">
-                    <button type="button" id="uIn" aria-pressed="true">in</button>
+                    <button type="button" id="uIn" aria-pressed="true">ft&thinsp;/&thinsp;in</button>
                     <button type="button" id="uCm" aria-pressed="false">cm</button>
                   </span>
                   <span id="hHint" class="c__caption" style="margin:0"></span>
@@ -634,7 +651,7 @@ function render() {
   const mid = (a, b) => `${a}–${b} in`;
   paint($('scene'), {
     catId: c.id, personH: heightIn, W: 640, H: 330, pad: 26, labels: {
-      body: `Head & body ${c.L - 6}–${c.L + 6} in`,
+      body: `Nose to tail tip, about ${c.L + c.T} in`,
       shoulder: `Shoulder ${c.S - 3}–${c.S + 3} in`,
       hip: heightIn ? `about ${Math.round(c.S / heightIn * 100)}% of your height` : '',
       tail: `Tail ${c.T - 3}–${c.T + 3} in`
@@ -662,28 +679,50 @@ function render() {
   document.querySelectorAll('.c__side .sc').forEach(sc => {
     sc.setAttribute('aria-label', `IUCN Red List status: ${c.stw}`);
   });
-  $('hHint').innerHTML = unit === 'in'
-    ? `${fmtFt(heightIn)} &middot; ${inToCm(heightIn)} cm`
-    : `${inToCm(heightIn)} cm &middot; ${fmtFt(heightIn)}`;
+  // Show the other unit only; repeating what the fields already say was
+  // part of what made 69 and 5'9" look like two different numbers.
+  $('hHint').innerHTML = unit === 'in' ? `${inToCm(heightIn)} cm` : fmtFt(heightIn);
+}
+
+/* Total inches stays the single source of truth; the fields are just two
+   ways of saying it. Writing back into the fields only on `change` means
+   a half-typed number is never rewritten under the cursor. */
+function syncFields() {
+  if (unit === 'in') {
+    const total = Math.round(heightIn);
+    $('hFt').value = Math.floor(total / 12);
+    $('hInch').value = total % 12;
+  } else {
+    $('hCm').value = inToCm(heightIn);
+  }
 }
 
 function setUnit(u) {
   if (u === unit) return;
   unit = u;
-  const f = $('hIn');
-  if (u === 'cm') { f.value = inToCm(heightIn); f.min = 60; f.max = 245; f.step = 1; }
-  else { f.value = Math.round(heightIn * 2) / 2; f.min = 24; f.max = 96; f.step = .5; }
+  $('gImp').hidden = u !== 'in';
+  $('gMet').hidden = u !== 'cm';
   $('uIn').setAttribute('aria-pressed', String(u === 'in'));
   $('uCm').setAttribute('aria-pressed', String(u === 'cm'));
+  syncFields();
   render();
 }
 
 function readField() {
-  const v = parseFloat($('hIn').value);
-  if (!isFinite(v)) return;
-  const inches = unit === 'cm' ? v / 2.54 : v;
-  // Clamped rather than rejected: a child typing 36 should see a result,
-  // and nobody should be able to drive the scene to a degenerate size.
+  let inches;
+  if (unit === 'in') {
+    const ft = parseFloat($('hFt').value), inch = parseFloat($('hInch').value);
+    // Either box may be mid-edit and empty, so treat a blank as zero
+    // rather than throwing the whole reading away.
+    inches = (isFinite(ft) ? ft : 0) * 12 + (isFinite(inch) ? inch : 0);
+    if (!isFinite(ft) && !isFinite(inch)) return;
+  } else {
+    const cm = parseFloat($('hCm').value);
+    if (!isFinite(cm)) return;
+    inches = cm / 2.54;
+  }
+  // Clamped rather than rejected: a child typing 3 ft should see a
+  // result, and nobody should drive the scene to a degenerate size.
   heightIn = Math.min(96, Math.max(24, inches));
   render();
 }
@@ -726,11 +765,17 @@ CATS.forEach(c => {
 });
 $('spSel').value = 'cheetah';
 $('spSel').addEventListener('change', render);
-$('hIn').addEventListener('input', readField);
+['hFt', 'hInch', 'hCm'].forEach(id => {
+  $(id).addEventListener('input', readField);
+  // Normalising on change, not input, so typing 14 in does not jump the
+  // caret to 1 ft 2 in mid-keystroke.
+  $(id).addEventListener('change', () => { readField(); syncFields(); });
+});
 $('uIn').addEventListener('click', () => setUnit('in'));
 $('uCm').addEventListener('click', () => setUnit('cm'));
-$('hReset').addEventListener('click', () => { heightIn = DEF_IN; $('hIn').value = unit === 'cm' ? inToCm(DEF_IN) : DEF_IN; render(); });
+$('hReset').addEventListener('click', () => { heightIn = DEF_IN; syncFields(); render(); });
 
+syncFields();
 render();
 paintZoo();
 
