@@ -165,10 +165,6 @@
   padding: 7px 11px; border: 0; background: transparent; color: var(--brown-700); cursor: pointer;
 }
 .c__units button[aria-pressed="true"] { background: var(--brown-700); color: var(--cream-100); }
-.c__reset {
-  font-family: var(--font-body); font-size: 13px; color: var(--brown-700);
-  background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 4px;
-}
 .c__picker { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .c__picker select {
   font-family: var(--font-display); font-size: 13.5px; font-weight: 600; color: var(--espresso-900);
@@ -355,7 +351,6 @@
                     <button type="button" id="uCm" aria-pressed="false">cm</button>
                   </span>
                   <span id="hHint" class="c__caption" style="margin:0"></span>
-                  <button type="button" class="c__reset" id="hReset">reset to 5&prime;9&Prime;</button>
                   <span class="c__picker">
                     <label for="spSel">Species</label>
                     <select id="spSel"></select>
@@ -514,28 +509,21 @@ function catWidth(key, shoulderIn) {
   return a.bw * (shoulderIn / (a.ground - a.withers));
 }
 
-/* The person. Front view, built on the usual seven-and-a-half heads, so
-   the figure stays believable from a toddler's height to a tall adult. */
-function human(H) {
-  const h = H / 7.6;
-  const shoulderY = H - 1.45 * h, hipY = H - 4.05 * h, kneeY = H - 5.6 * h;
-  const sw = h * .92, hw = h * .72, aw = h * .20, lw = h * .26;
-  return `
-    M ${-h * .40} ${H - h * .52}
-    C ${-h * .40} ${H - h * .04}, ${h * .40} ${H - h * .04}, ${h * .40} ${H - h * .52}
-    C ${h * .40} ${H - h * .95}, ${-h * .40} ${H - h * .95}, ${-h * .40} ${H - h * .52} Z
-    M ${-h * .17} ${H - h * .95} L ${h * .17} ${H - h * .95} L ${h * .20} ${shoulderY + h * .10}
-    L ${sw} ${shoulderY} C ${sw + aw * .5} ${shoulderY - h * .05}, ${sw + aw} ${shoulderY - h * .25}, ${sw + aw * .95} ${shoulderY - h * 1.0}
-    L ${sw + aw * .80} ${hipY + h * .30} L ${sw - aw * .15} ${hipY + h * .38}
-    L ${hw} ${hipY} L ${lw * 1.5} ${kneeY} L ${lw * 1.35} ${h * .12}
-    L ${lw * .22} ${h * .12} L ${lw * .30} ${kneeY} L 0 ${hipY + h * .30}
-    L ${-lw * .30} ${kneeY} L ${-lw * .22} ${h * .12}
-    L ${-lw * 1.35} ${h * .12} L ${-lw * 1.5} ${kneeY} L ${-hw} ${hipY}
-    L ${-(sw - aw * .15)} ${hipY + h * .38} L ${-(sw + aw * .80)} ${hipY + h * .30}
-    L ${-(sw + aw * .95)} ${shoulderY - h * 1.0}
-    C ${-(sw + aw)} ${shoulderY - h * .25}, ${-(sw + aw * .5)} ${shoulderY - h * .05}, ${-sw} ${shoulderY}
-    L ${-h * .20} ${shoulderY + h * .10} Z`;
+/* The person, placed the same way the cats are but scaled by total
+   height, since stature is the number the reader supplies. Returns the
+   width in inches so the scene can lay out around it. */
+function placeHuman(parent, heightIn, cls) {
+  const a = HUMAN;
+  const k = heightIn / a.bh;
+  const w = a.bw * k;
+  const outer = el('g', { transform: `translate(${-a.x0 * k} ${a.ground * k}) scale(${k} ${-k})` });
+  const inner = el('g', a.tr ? { transform: a.tr } : {});
+  a.d.forEach(d => inner.appendChild(el('path', { d, class: cls })));
+  outer.appendChild(inner);
+  parent.appendChild(outer);
+  return w;
 }
+const humanWidth = heightIn => HUMAN.bw * (heightIn / HUMAN.bh);
 
 /* ── Species data ──────────────────────────────────────────────────
    Demo figures only. Shoulder height is missing from 24 of the 40 live
@@ -575,7 +563,7 @@ function paint(svg, opts) {
   // the cat grow on screen. That is the whole argument for this option.
   const tallest = Math.max(personH, c.S * 1.25);
   const sceneH = tallest * 1.12;
-  const personW = personH / 7.6 * 2.4;
+  const personW = humanWidth(personH);
   const gap = tallest * .10;
   const hcW0 = catWidth(HOUSECAT.art, HOUSECAT.S);
   const catW0 = catWidth(c.art, c.S);
@@ -594,8 +582,8 @@ function paint(svg, opts) {
   // Left to right: person, subject cat, house cat. All on one floor.
   let x = pad + Math.max(0, (W - pad * 2 - sceneW * k) / 2);
 
-  const hg = el('path', { d: human(personH), class: 'sil--human' });
-  hg.setAttribute('transform', `translate(${x + personW * k * .5} ${groundY}) scale(${k} ${-k})`);
+  const hg = el('g', { transform: `translate(${x} ${groundY}) scale(${k} ${-k})` });
+  placeHuman(hg, personH, 'sil--human');
   root.appendChild(hg);
   if (labels) {
     const t = el('text', { x: x + personW * k * .5, y: Y(personH) - 6, class: 'dim__txt--sm', 'text-anchor': 'middle' });
@@ -611,7 +599,7 @@ function paint(svg, opts) {
     const shoulderPx = Y(c.S);
     // Shoulder height, run back to the person so the two are compared
     // against the same rule rather than guessed at.
-    root.appendChild(el('line', { x1: pad + personW * k * .25, y1: shoulderPx, x2: x + catPx * .62, y2: shoulderPx, class: 'dim__dash' }));
+    root.appendChild(el('line', { x1: x - (personW + gap) * k + personW * k * .5, y1: shoulderPx, x2: x + catPx * .62, y2: shoulderPx, class: 'dim__dash' }));
     const tS = el('text', { x: x + catPx * .63, y: shoulderPx - 4, class: 'dim__txt' });
     tS.textContent = labels.shoulder; root.appendChild(tS);
     if (labels.hip) {
@@ -773,7 +761,6 @@ $('spSel').addEventListener('change', render);
 });
 $('uIn').addEventListener('click', () => setUnit('in'));
 $('uCm').addEventListener('click', () => setUnit('cm'));
-$('hReset').addEventListener('click', () => { heightIn = DEF_IN; syncFields(); render(); });
 
 syncFields();
 render();
