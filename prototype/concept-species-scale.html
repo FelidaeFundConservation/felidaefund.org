@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Species facts: A5 vs C — Felidae concept</title>
+<meta name="robots" content="noindex, nofollow" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&family=Literata:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&display=swap" />
+<link rel="stylesheet" href="tokens.css?v=148" />
+<link rel="stylesheet" href="base.css?v=136" />
+<link rel="stylesheet" href="components.css?v=136" />
+<link rel="stylesheet" href="page.css?v=169" />
+
+<style>
+/* ── Concept harness ───────────────────────────────────────────────
+   This page is a workbench, not a template. It exists to put A5 and C
+   side by side at real size so the choice gets made by looking rather
+   than by describing. Nothing here is scoped to ship. */
+.lab { background: #3a3a3a; min-height: 100vh; padding: 0 0 80px; }
+.lab__head { padding: 40px 0 30px; }
+.lab__head h1 { font-family: var(--font-display); font-weight: 800; font-size: 30px; color: #fff; margin: 0 0 8px; }
+.lab__head p { font-family: var(--font-body); font-size: 15px; line-height: 1.6; color: #c9c2b6; max-width: 760px; margin: 0 0 6px; }
+.lab__head code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #e4ca8a; }
+
+.lab__sec { margin-top: 44px; }
+.lab__label {
+  font-family: var(--font-display); font-size: 12px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: #9b938a; margin-bottom: 12px;
+}
+.lab__stage { background: var(--cream-100); border-radius: var(--r-md); padding: 34px 36px 38px; }
+.lab__stage--narrow { max-width: 420px; }
+.lab__row { display: flex; gap: 26px; align-items: flex-start; flex-wrap: wrap; }
+.lab__row > .lab__col { flex: 1 1 560px; min-width: 0; }
+.lab__row > .lab__col--phone { flex: 0 0 420px; }
+
+/* The panel heading and intro are shared by every option, so differences
+   below them are differences in the option and not in the framing. */
+.spf h2 {
+  font-family: var(--font-display); font-weight: 700; font-size: 27px;
+  color: var(--espresso-900); margin: 0 0 14px;
+}
+.spf__intro {
+  font-family: var(--font-body); font-size: 17px; line-height: 1.7;
+  color: var(--brown-800); margin: 0 0 22px; max-width: 62ch;
+}
+
+/* ── Shared: the project footer strip ──────────────────────────────
+   Both options end on the same line, because the one thing the panel
+   has to earn is the click through to the project. */
+.spf__project {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--gold-100); border-top: 1px solid rgba(var(--gold-rgb), .5);
+  padding: 14px 18px; text-decoration: none;
+  border-radius: 0 0 var(--r-md) var(--r-md);
+}
+.spf__project img { width: 38px; height: 38px; border-radius: var(--r-sm); flex: none; object-fit: cover; }
+.spf__plabel { font-family: var(--font-body); font-size: 14px; color: var(--brown-800); }
+.spf__pname { font-family: var(--font-display); font-weight: 700; font-size: 16px; color: var(--espresso-900); }
+.spf__parrow { margin-left: auto; color: var(--brown-700); font-size: 18px; }
+.spf__project:hover .spf__pname { text-decoration: underline; }
+
+/* ── IUCN scale ────────────────────────────────────────────────────
+   Five steps, current one boxed. Carried from the live cheetah page so
+   the two options are not quietly arguing about this too. */
+.sc { display: flex; gap: 5px; }
+.sc span {
+  font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  padding: 4px 0; width: 52px; text-align: center; border-radius: 4px;
+  color: rgba(var(--ink-rgb), .45); background: #e8e3d4;
+}
+.sc span[data-s="0"] { background: #cfe3c4; }
+.sc span[data-s="1"] { background: #e3edc0; }
+.sc span[data-s="2"] { background: #f6e98a; }
+.sc span[data-s="3"] { background: #f3cfae; }
+.sc span[data-s="4"] { background: #eeb0a4; }
+.sc span[aria-current="true"] {
+  color: var(--espresso-900); outline: 2px solid var(--espresso-900); outline-offset: -2px;
+}
+.sc--sm span { width: 34px; font-size: 10px; }
+
+/* ══ OPTION A5 ═════════════════════════════════════════════════════
+   Daniel's. A cream card, no row dividers, status given a column of its
+   own on the left and the five measurements ranged as a table on the
+   right. Metric sits right-aligned as a quiet second column. */
+.a5__card {
+  background: var(--cream-300); border: 1px solid rgba(var(--gold-rgb), .55);
+  border-radius: var(--r-md);
+}
+.a5__body { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+.a5__status { padding: 22px 24px 24px; border-right: 1px solid rgba(var(--gold-rgb), .55); }
+.a5__kicker {
+  font-family: var(--font-display); font-size: 11px; font-weight: 700;
+  letter-spacing: .13em; text-transform: uppercase; color: var(--brown-700); margin-bottom: 8px;
+}
+.a5__word { font-family: var(--font-display); font-weight: 700; font-size: 25px; color: var(--espresso-900); margin-bottom: 12px; }
+.a5__ends {
+  display: flex; justify-content: space-between; margin-top: 7px;
+  font-family: var(--font-body); font-size: 12px; color: var(--brown-400);
+}
+.a5__src {
+  display: inline-block; margin-top: 22px; font-family: var(--font-body); font-size: 13px;
+  color: var(--brown-700); text-decoration: underline; text-decoration-color: rgba(var(--brown-rgb), .35);
+}
+.a5__rows { padding: 20px 24px 22px; display: grid; gap: 0; align-content: start; }
+/* Three columns: label, figure, metric. The figure column is the one the
+   eye runs down, so it gets a fixed start rather than being pushed
+   around by how long the label happens to be. */
+.a5__row { display: grid; grid-template-columns: 150px 1fr auto; align-items: baseline; padding: 9px 0; }
+.a5__rlabel { font-family: var(--font-body); font-size: 15px; color: var(--brown-800); }
+.a5__rfig { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--espresso-900); }
+.a5__rmet { font-family: var(--font-body); font-size: 13px; color: var(--brown-400); }
+.a5__rnote { font-family: var(--font-body); font-style: italic; font-size: 13px; color: var(--brown-400); }
+
+/* ══ OPTION C ══════════════════════════════════════════════════════
+   Hers. The measurements stop being rows and become annotations on a
+   drawing: a to-scale silhouette beside a person and a house cat. The
+   three facts that have no length (status, weight, lifespan) keep a
+   column on the right, because they cannot be drawn. */
+.c__card {
+  background: var(--cream-300); border: 1px solid rgba(var(--gold-rgb), .55);
+  border-radius: var(--r-md);
+}
+.c__body { display: grid; grid-template-columns: minmax(0, 1fr) 260px; }
+.c__scene { padding: 16px 18px 10px; position: relative; }
+.c__side { padding: 20px 22px; border-left: 1px solid rgba(var(--gold-rgb), .55); }
+.c__caption {
+  font-family: var(--font-body); font-size: 12px; color: var(--brown-400);
+  margin-top: 4px;
+}
+.c__fact + .c__fact { margin-top: 18px; }
+.c__flabel {
+  font-family: var(--font-display); font-size: 11px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--brown-700); margin-bottom: 3px;
+}
+.c__fval { font-family: var(--font-display); font-weight: 700; font-size: 21px; color: var(--espresso-900); }
+.c__fsub { font-family: var(--font-body); font-size: 13px; color: var(--brown-400); margin-top: 2px; }
+.c__fnote { font-family: var(--font-body); font-style: italic; font-size: 13px; color: var(--brown-400); margin-top: 2px; }
+
+/* The height control. It is the reason this option is worth building:
+   the comparison only lands if the person in the picture is the reader,
+   and that means letting them say how tall they are. */
+.c__ctl {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 12px 18px; border-top: 1px solid rgba(var(--gold-rgb), .5);
+  background: rgba(var(--white-rgb), .55);
+}
+.c__ctl label { font-family: var(--font-body); font-size: 13.5px; color: var(--brown-800); }
+.c__ctl input[type="number"] {
+  width: 76px; font-family: var(--font-display); font-weight: 600; font-size: 15px;
+  color: var(--espresso-900); background: var(--white);
+  border: 1px solid rgba(var(--brown-rgb), .35); border-radius: var(--r-sm);
+  padding: 6px 8px; -moz-appearance: textfield;
+}
+.c__ctl input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--gold-rgb), .55); }
+.c__units { display: inline-flex; border: 1px solid rgba(var(--brown-rgb), .3); border-radius: var(--r-sm); overflow: hidden; }
+.c__units button {
+  font-family: var(--font-display); font-size: 12.5px; font-weight: 600;
+  padding: 7px 11px; border: 0; background: transparent; color: var(--brown-700); cursor: pointer;
+}
+.c__units button[aria-pressed="true"] { background: var(--brown-700); color: var(--cream-100); }
+.c__reset {
+  font-family: var(--font-body); font-size: 13px; color: var(--brown-700);
+  background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 4px;
+}
+.c__picker { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.c__picker select {
+  font-family: var(--font-display); font-size: 13.5px; font-weight: 600; color: var(--espresso-900);
+  background: var(--white); border: 1px solid rgba(var(--brown-rgb), .35);
+  border-radius: var(--r-sm); padding: 6px 8px;
+}
+
+/* Drawing ink. The cat is the subject so it takes the darkest value; the
+   person and the house cat are reference and sit back a step. */
+.sil--cat   { fill: #241607; }
+.sil--human { fill: #a89272; }
+.sil--alt   { fill: #7d6a52; }
+.sil--ref   { fill: #241607; opacity: .40; }
+.dim__line  { stroke: #8a6a3a; stroke-width: 1; }
+.dim__tick  { stroke: #8a6a3a; stroke-width: 1; }
+.dim__dash  { stroke: #8a6a3a; stroke-width: 1; stroke-dasharray: 3 3; }
+.dim__txt   { font-family: var(--font-display); font-size: 11px; font-weight: 700; fill: #6d5124; }
+.dim__txt--sm { font-size: 10px; font-weight: 600; fill: #857459; }
+.ground     { stroke: rgba(var(--brown-rgb), .45); stroke-width: 1; }
+
+@media (max-width: 900px) {
+  .a5__body, .c__body { grid-template-columns: 1fr; }
+  .a5__status { border-right: 0; border-bottom: 1px solid rgba(var(--gold-rgb), .55); }
+  .c__side { border-left: 0; border-top: 1px solid rgba(var(--gold-rgb), .55); }
+}
+
+/* ── Feasibility table ─────────────────────────────────────────────── */
+.cov { width: 100%; border-collapse: collapse; font-family: var(--font-body); font-size: 14px; }
+.cov th, .cov td { text-align: left; padding: 8px 12px; border-bottom: 1px solid rgba(var(--gold-rgb), .4); }
+.cov th { font-family: var(--font-display); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--brown-700); }
+.cov td b { font-family: var(--font-display); }
+.cov .bad { color: #a4442f; font-weight: 700; }
+.cov .ok  { color: #3f7a3f; font-weight: 700; }
+</style>
+</head>
+
+<body class="is-concept">
+<main class="lab">
+  <div class="container">
+
+    <header class="lab__head">
+      <h1>Species facts: A5 and C, built</h1>
+      <p>Both options at real size, with the live cheetah numbers. A5 is faithful to Daniel's. C is built so the scaling, the height control and the species switch all work on real measurements.</p>
+      <p><strong style="color:#f0c674">The outlines in C are placeholder art and are not good enough to show anyone.</strong> They are generated from the numbers, which proves the plumbing, but they read as generic quadrupeds rather than cats. The fix is real silhouettes dropped into the same system, not more tuning. See the note under the body-plan row.</p>
+      <p><code>concept-species-scale.html</code> · not linked from anywhere · nothing here is scoped to ship</p>
+    </header>
+
+    <!-- ══ A5 ══════════════════════════════════════════════════════ -->
+    <section class="lab__sec">
+      <div class="lab__label">Option A5 · cream card, no row dividers</div>
+      <div class="lab__row">
+        <div class="lab__col">
+          <div class="lab__stage">
+            <div class="spf">
+              <h2>Species Facts</h2>
+              <p class="spf__intro">Cheetahs are not aggressive. During confrontation, the cheetah normally applies the flight mechanism as opposed to the fight mechanism. With its weak jaws and small teeth, it cannot fight larger predators to protect its kill or its young.</p>
+
+              <div class="a5__card">
+                <div class="a5__body">
+                  <div class="a5__status">
+                    <div class="a5__kicker">Conservation status</div>
+                    <div class="a5__word">Vulnerable</div>
+                    <div class="sc" role="img" aria-label="IUCN Red List status: Vulnerable, third of five categories">
+                      <span data-s="0">LC</span><span data-s="1">NT</span>
+                      <span data-s="2" aria-current="true">VU</span>
+                      <span data-s="3">EN</span><span data-s="4">CR</span>
+                    </div>
+                    <div class="a5__ends"><span>Least concern</span><span>Critically endangered</span></div>
+                    <a class="a5__src" href="https://www.iucnredlist.org/species/219/259025524" target="_blank" rel="noopener">Source: IUCN Red List</a>
+                  </div>
+
+                  <div class="a5__rows">
+                    <div class="a5__row"><span class="a5__rlabel">Lifespan</span><span class="a5__rfig">12&ndash;14 years</span><span class="a5__rnote">in the wild</span></div>
+                    <div class="a5__row"><span class="a5__rlabel">Weight</span><span class="a5__rfig">80&ndash;140 lb</span><span class="a5__rmet">36&ndash;64 kg</span></div>
+                    <div class="a5__row"><span class="a5__rlabel">Body length</span><span class="a5__rfig">44&ndash;56 in</span><span class="a5__rmet">112&ndash;142 cm</span></div>
+                    <div class="a5__row"><span class="a5__rlabel">Shoulder height</span><span class="a5__rfig">30&ndash;36 in</span><span class="a5__rmet">76&ndash;91 cm</span></div>
+                    <div class="a5__row"><span class="a5__rlabel">Tail length</span><span class="a5__rfig">26&ndash;33 in</span><span class="a5__rmet">66&ndash;84 cm</span></div>
+                  </div>
+                </div>
+                <a class="spf__project" href="project-tsavo.html">
+                  <img src="https://felidaefund.org/images/logos/projects/tsavo/logo_tsavo-03.png" alt="" onerror="this.style.visibility='hidden'" />
+                  <span><span class="spf__plabel">Felidae works on this species:</span> <span class="spf__pname">Tsavo Cheetah Project</span></span>
+                  <span class="spf__parrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab__col lab__col--phone">
+          <div class="lab__label" style="margin-top:0">A5 · phone</div>
+          <div class="lab__stage lab__stage--narrow" style="padding:22px">
+            <div class="spf">
+              <h2 style="font-size:23px">Species Facts</h2>
+              <p class="spf__intro" style="font-size:16px">Cheetahs are not aggressive. During confrontation, the cheetah normally applies the flight mechanism as opposed to the fight mechanism.</p>
+              <div class="a5__card">
+                <div class="a5__status" style="border-right:0;border-bottom:1px solid rgba(var(--gold-rgb),.55)">
+                  <div class="a5__kicker">Conservation status</div>
+                  <div class="a5__word">Vulnerable</div>
+                  <div class="sc sc--sm" role="img" aria-label="IUCN status: Vulnerable">
+                    <span data-s="0">LC</span><span data-s="1">NT</span>
+                    <span data-s="2" aria-current="true">VU</span>
+                    <span data-s="3">EN</span><span data-s="4">CR</span>
+                  </div>
+                  <a class="a5__src" href="#" style="margin-top:14px">Source: IUCN Red List</a>
+                </div>
+                <div class="a5__rows" style="padding:16px 20px 18px;gap:12px">
+                  <div><div class="a5__rlabel" style="font-size:13.5px">Lifespan</div><div><span class="a5__rfig">12&ndash;14 years</span> <span class="a5__rnote">in the wild</span></div></div>
+                  <div><div class="a5__rlabel" style="font-size:13.5px">Weight</div><div><span class="a5__rfig">80&ndash;140 lb</span> <span class="a5__rmet">36&ndash;64 kg</span></div></div>
+                  <div><div class="a5__rlabel" style="font-size:13.5px">Body length</div><div><span class="a5__rfig">44&ndash;56 in</span> <span class="a5__rmet">112&ndash;142 cm</span></div></div>
+                  <div><div class="a5__rlabel" style="font-size:13.5px">Shoulder height</div><div><span class="a5__rfig">30&ndash;36 in</span> <span class="a5__rmet">76&ndash;91 cm</span></div></div>
+                  <div><div class="a5__rlabel" style="font-size:13.5px">Tail length</div><div><span class="a5__rfig">26&ndash;33 in</span> <span class="a5__rmet">66&ndash;84 cm</span></div></div>
+                </div>
+                <a class="spf__project" href="project-tsavo.html">
+                  <img src="https://felidaefund.org/images/logos/projects/tsavo/logo_tsavo-03.png" alt="" onerror="this.style.visibility='hidden'" />
+                  <span><span class="spf__plabel">Felidae works on this species</span><br /><span class="spf__pname">Tsavo Cheetah Project</span></span>
+                  <span class="spf__parrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ C ═══════════════════════════════════════════════════════ -->
+    <section class="lab__sec">
+      <div class="lab__label">Option C · size against you &nbsp;·&nbsp; working scale, placeholder art</div>
+      <div class="lab__row">
+        <div class="lab__col">
+          <div class="lab__stage">
+            <div class="spf">
+              <h2>Species Facts</h2>
+              <p class="spf__intro">Cheetahs are not aggressive. During confrontation, the cheetah normally applies the flight mechanism as opposed to the fight mechanism. With its weak jaws and small teeth, it cannot fight larger predators to protect its kill or its young.</p>
+
+              <div class="c__card">
+                <div class="c__body">
+                  <div class="c__scene">
+                    <svg id="scene" viewBox="0 0 640 330" width="100%" role="img" aria-labelledby="sceneTitle"></svg>
+                    <p class="c__caption" id="sceneCap"></p>
+                  </div>
+                  <div class="c__side">
+                    <div class="c__fact">
+                      <div class="c__flabel">Conservation status</div>
+                      <div class="c__fval" id="cStatus">Vulnerable</div>
+                      <div class="sc sc--sm" style="margin-top:7px" role="img" aria-label="IUCN status: Vulnerable">
+                        <span data-s="0">LC</span><span data-s="1">NT</span>
+                        <span data-s="2" aria-current="true">VU</span>
+                        <span data-s="3">EN</span><span data-s="4">CR</span>
+                      </div>
+                      <a class="a5__src" href="https://www.iucnredlist.org/species/219/259025524" target="_blank" rel="noopener" style="margin-top:12px;font-size:12.5px">Source: IUCN Red List</a>
+                    </div>
+                    <div class="c__fact">
+                      <div class="c__flabel">Weight</div>
+                      <div class="c__fval" id="cWeight">80&ndash;140 lb</div>
+                      <div class="c__fsub" id="cWeightKg">36&ndash;64 kg</div>
+                    </div>
+                    <div class="c__fact">
+                      <div class="c__flabel">Lifespan</div>
+                      <div class="c__fval" id="cLife">12&ndash;14 years</div>
+                      <div class="c__fnote">in the wild</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="c__ctl">
+                  <label for="hIn">Your height</label>
+                  <input type="number" id="hIn" min="24" max="96" step="0.5" value="69" aria-describedby="hHint" />
+                  <span class="c__units" role="group" aria-label="Height units">
+                    <button type="button" id="uIn" aria-pressed="true">in</button>
+                    <button type="button" id="uCm" aria-pressed="false">cm</button>
+                  </span>
+                  <span id="hHint" class="c__caption" style="margin:0"></span>
+                  <button type="button" class="c__reset" id="hReset">reset to 5&prime;9&Prime;</button>
+                  <span class="c__picker">
+                    <label for="spSel">Species</label>
+                    <select id="spSel"></select>
+                  </span>
+                </div>
+
+                <a class="spf__project" href="project-tsavo.html" id="cProject">
+                  <img src="https://felidaefund.org/images/logos/projects/tsavo/logo_tsavo-03.png" alt="" onerror="this.style.visibility='hidden'" />
+                  <span><span class="spf__plabel">Felidae works on this species:</span> <span class="spf__pname" id="cProjName">Tsavo Cheetah Project</span></span>
+                  <span class="spf__parrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab__col lab__col--phone">
+          <div class="lab__label" style="margin-top:0">C · phone</div>
+          <div class="lab__stage lab__stage--narrow" style="padding:22px">
+            <div class="spf">
+              <h2 style="font-size:23px">Species Facts</h2>
+              <p class="spf__intro" style="font-size:16px">Cheetahs are not aggressive. During confrontation, the cheetah normally applies the flight mechanism as opposed to the fight mechanism.</p>
+              <div class="c__card">
+                <div class="c__scene" style="padding:12px 12px 6px">
+                  <svg id="sceneP" viewBox="0 0 360 210" width="100%" role="img" aria-label="Cheetah drawn to scale beside a person and a house cat"></svg>
+                  <p class="c__caption" id="sceneCapP"></p>
+                </div>
+                <div class="c__side" style="border-left:0;border-top:1px solid rgba(var(--gold-rgb),.55);display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                  <div style="grid-column:1/-1">
+                    <div class="c__flabel">Conservation status</div>
+                    <div class="c__fval">Vulnerable</div>
+                    <div class="sc sc--sm" style="margin-top:7px" role="img" aria-label="IUCN status: Vulnerable">
+                      <span data-s="0">LC</span><span data-s="1">NT</span>
+                      <span data-s="2" aria-current="true">VU</span>
+                      <span data-s="3">EN</span><span data-s="4">CR</span>
+                    </div>
+                  </div>
+                  <div><div class="c__flabel">Weight</div><div class="c__fval" style="font-size:19px">80&ndash;140 lb</div><div class="c__fsub">36&ndash;64 kg</div></div>
+                  <div><div class="c__flabel">Lifespan</div><div class="c__fval" style="font-size:19px">12&ndash;14 yrs</div><div class="c__fnote">in the wild</div></div>
+                </div>
+                <a class="spf__project" href="project-tsavo.html">
+                  <img src="https://felidaefund.org/images/logos/projects/tsavo/logo_tsavo-03.png" alt="" onerror="this.style.visibility='hidden'" />
+                  <span><span class="spf__plabel">Felidae works on this species</span><br /><span class="spf__pname">Tsavo Cheetah Project</span></span>
+                  <span class="spf__parrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ Archetype proof ═════════════════════════════════════════ -->
+    <section class="lab__sec">
+      <div class="lab__label">The 40-cat question · seven body plans, correct scaling, placeholder art</div>
+      <div class="lab__stage">
+        <p class="spf__intro" style="margin-bottom:18px">Each outline below is the same code reading a different set of measurements. The scaling is correct and the body plans do separate, so the system answers the question: forty cats needs seven drawings, not forty, and adding a species is a row of data.</p>
+        <p class="spf__intro" style="margin-bottom:18px"><strong>What this row also shows is that generated outlines are the wrong way to get the drawings.</strong> Proportions respond to the numbers, but the shapes are not felid enough to publish. The realistic route is six to eight properly drawn silhouettes, each scaled by its species' shoulder height and body length through this same code. <a href="https://www.phylopic.org" target="_blank" rel="noopener">PhyloPic</a> is the usual source for exactly this: free, scientifically checked animal silhouettes with clear licensing, and it carries most of the felids. Swapping them in touches one function.</p>
+        <svg id="zoo" viewBox="0 0 1180 520" width="100%" role="img" aria-label="Seven cat body plans drawn to a common scale"></svg>
+      </div>
+    </section>
+
+    <!-- ══ Data coverage ═══════════════════════════════════════════ -->
+    <section class="lab__sec">
+      <div class="lab__label">What actually blocks this</div>
+      <div class="lab__stage">
+        <p class="spf__intro">Even with good silhouettes sourced, C needs numbers it does not have. Here is what the 40 species pages carry today, parsed from their prose.</p>
+        <table class="cov">
+          <thead><tr><th>Measurement</th><th>Pages that have it</th><th>What that means for C</th></tr></thead>
+          <tbody>
+            <tr><td><b>Body length</b></td><td><span class="ok">37 / 40</span></td><td>Usable, but mixed cm, m and feet, and several conflate head-body with total length</td></tr>
+            <tr><td><b>Weight</b></td><td><span class="ok">34 / 40</span></td><td>Fine. Not needed by the drawing</td></tr>
+            <tr><td><b>Tail length</b></td><td>31 / 40</td><td>Usable</td></tr>
+            <tr><td><b>Shoulder height</b></td><td><span class="bad">16 / 40</span></td><td>This is the blocker. It is the measurement a standing silhouette is scaled by</td></tr>
+          </tbody>
+        </table>
+        <p class="spf__intro" style="margin-top:18px;margin-bottom:0">Four pages carry no measurements at all: Bornean clouded leopard, Iriomote cat, Andean mountain cat (partial), and the cheetah itself, whose numbers live in the facts panel rather than the prose. Several existing figures look wrong on their face: the lion's body length reads 70&ndash;250 cm, where 70 cm is a cub, and the bay cat's body and tail are both given as 32&ndash;39 cm.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   Silhouettes from measurements
+
+   The brief asked whether forty silhouettes are drawable. Tracing forty
+   cats is weeks of illustration and it ages badly: every correction to a
+   measurement orphans a drawing. So nothing here is traced. One routine
+   builds a cat outline from three numbers the species page already wants
+   to publish - shoulder height, head-and-body length, tail length - and a
+   body plan that says how a lynx is proportioned differently from a
+   serval. Adding a species becomes a row of data.
+
+   It also keeps the picture honest. A traced cheetah beside a generic
+   "big cat" would imply a precision the page does not have; here the
+   proportions are the published figures, and when a figure is corrected
+   the drawing corrects itself.
+
+   Geometry is in inches throughout, y up, converted at paint time. Every
+   scene therefore shares one scale and comparisons are real.
+   ══════════════════════════════════════════════════════════════════ */
+
+const SVG = 'http://www.w3.org/2000/svg';
+const el = (n, a = {}) => { const e = document.createElementNS(SVG, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+/* Body plans. Fractions of shoulder height (S) or head-and-body (L). */
+const PLAN = {
+  sprinter:  { belly:.60, headL:.125, neck:.115, ear:.055, girth:.90, tailW:.050, rump:1.00, skull:.80, muzzle:.30, back:-.02 },
+  pantherine:{ belly:.50, headL:.150, neck:.090, ear:.045, girth:1.16, tailW:.080, rump:.965, skull:.92, muzzle:.38, back:.012 },
+  puma:      { belly:.54, headL:.128, neck:.095, ear:.055, girth:1.02, tailW:.072, rump:1.005, skull:.84, muzzle:.32, back:.004 },
+  lynx:      { belly:.58, headL:.158, neck:.080, ear:.115, girth:1.00, tailW:.062, rump:1.03, skull:.95, muzzle:.30, back:.022 },
+  longleg:   { belly:.65, headL:.125, neck:.130, ear:.145, girth:.86, tailW:.050, rump:.975, skull:.86, muzzle:.26, back:-.01 },
+  lowslung:  { belly:.45, headL:.145, neck:.080, ear:.065, girth:1.06, tailW:.082, rump:1.005, skull:.90, muzzle:.32, back:.004 },
+  smallcat:  { belly:.52, headL:.165, neck:.080, ear:.095, girth:1.00, tailW:.062, rump:1.005, skull:.98, muzzle:.26, back:.010 }
+};
+
+/* A limb or tail segment: a tapered ribbon from (x0,y0) width w0 to
+   (x1,y1) width w1, bowed sideways by `bend` so joints read as joints. */
+function taper(x0, y0, w0, x1, y1, w1, bend) {
+  const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len, ny = dx / len;            // unit normal
+  const mx = (x0 + x1) / 2 + nx * bend, my = (y0 + y1) / 2 + ny * bend;
+  const wm = (w0 + w1) / 2;
+  return `M ${x0 + nx * w0} ${y0 + ny * w0}
+          Q ${mx + nx * wm} ${my + ny * wm} ${x1 + nx * w1} ${y1 + ny * w1}
+          L ${x1 - nx * w1} ${y1 - ny * w1}
+          Q ${mx - nx * wm} ${my - ny * wm} ${x0 - nx * w0} ${y0 - ny * w0} Z`;
+}
+
+/* A soft mass: the haunch and the shoulder, which in silhouette are
+   bulges of the body rather than parts of the leg. Drawing them as their
+   own blobs under the torso is what stops the legs reading as stilts. */
+const mass = (cx, cy, rx, ry, tilt = 0) =>
+  `M ${cx - rx} ${cy + tilt * ry}
+   C ${cx - rx} ${cy + ry * .80}, ${cx - rx * .45} ${cy + ry}, ${cx} ${cy + ry}
+   C ${cx + rx * .55} ${cy + ry}, ${cx + rx} ${cy + ry * .66}, ${cx + rx} ${cy - tilt * ry * .4}
+   C ${cx + rx} ${cy - ry * .70}, ${cx + rx * .45} ${cy - ry}, ${cx} ${cy - ry}
+   C ${cx - rx * .55} ${cy - ry}, ${cx - rx} ${cy - ry * .66}, ${cx - rx} ${cy + tilt * ry} Z`;
+
+const hH0 = (p, hL) => hL * .92 * p.skull;
+
+/* One leg, hip/shoulder down through two joints to the paw. */
+function limb(j, w, hind) {
+  const [ax, ay, bx, by, cx, cy, px] = j;
+  return taper(ax, ay, w * 1.30, bx, by, w * .86, hind ? w * .55 : -w * .20)
+       + taper(bx, by, w * .86, cx, cy, w * .54, hind ? -w * .70 : w * .18)
+       + taper(cx, cy, w * .54, px, w * .30, w * .40, 0)
+       + `M ${px - w * .62} 0 L ${px + w * .95} 0 L ${px + w * .95} ${w * .55}
+          Q ${px + w * .1} ${w * .92} ${px - w * .62} ${w * .55} Z`;
+}
+
+/* Build a cat from three measurements and a body plan. Returned as
+   separate filled shapes that overlap into one silhouette, which is far
+   easier to keep anatomically honest than a single outline. */
+function cat(S, L, T, planName) {
+  const p = PLAN[planName] || PLAN.smallcat;
+  const B   = p.belly * S;                 // underline height
+  const hL  = p.headL * L;                 // head length
+  const nL  = p.neck * L;                  // neck length
+  const tL  = L - hL - nL;                 // torso: rump to point of shoulder
+  const yW  = S;                           // withers
+  const yR  = p.rump * .965 * S;           // top of rump
+  const gi  = p.girth;
+  const bri = B - .055 * S * gi;           // brisket, the chest's low point
+
+  /* Torso. The ribcage is deep at the chest and tucks up at the waist,
+     which is the line that makes a cat read as a cat rather than as a
+     barrel on legs. The back dips slightly behind the withers. */
+  const torso = `
+    M ${.02 * L} ${yR}
+    C ${tL * .34} ${yR + p.back * S}, ${tL * .66} ${yW - .050 * S}, ${tL * .97} ${yW}
+    C ${tL + .030 * L} ${yW - .015 * S}, ${tL + .050 * L} ${yW - .14 * S}, ${tL + .046 * L} ${bri + .30 * S * gi}
+    C ${tL + .042 * L} ${bri + .07 * S}, ${tL + .010 * L} ${bri - .020 * S}, ${tL - .070 * L} ${bri - .002 * S}
+    C ${tL * .70} ${bri + .075 * S}, ${tL * .46} ${B + .145 * S}, ${tL * .32} ${B + .185 * S}
+    C ${tL * .22} ${B + .205 * S}, ${.070 * L} ${B + .20 * S}, ${.020 * L} ${B + .30 * S}
+    C ${-.045 * L} ${B + .50 * S}, ${-.052 * L} ${yR - .20 * S}, ${.02 * L} ${yR} Z`;
+
+  /* Haunch and shoulder. In silhouette these belong to the body, so
+     drawing them as their own masses keeps the legs from reading as
+     sticks pushed into a loaf. */
+  const hipX = .115 * L, shX = tL - .045 * L;
+  const haunch   = mass(hipX, B + .17 * S, .118 * L, .235 * S * gi, .14);
+  const shoulder = mass(shX, bri + .19 * S * gi, .092 * L, .185 * S * gi, -.10);
+
+  /* Neck: point of shoulder up to the base of the skull. Kept short and
+     angled, because a long level neck makes the head read as more torso. */
+  const hcx = tL + nL * .92 + hL * .46;
+  const hcy = yW - .155 * S + p.neck * S * .30;
+  const neck = taper(tL - .035 * L, yW - .105 * S, .100 * S * gi, hcx - hL * .30, hcy + hH0(p, hL) * .10, .058 * S * gi, -.045 * S);
+
+  /* Head: skull, brow, muzzle, jaw. */
+  const hH = hH0(p, hL);
+  const mz = p.muzzle;
+  const head = `
+    M ${hcx - hL * .52} ${hcy + hH * .10}
+    C ${hcx - hL * .50} ${hcy + hH * .36}, ${hcx - hL * .26} ${hcy + hH * .50}, ${hcx - hL * .02} ${hcy + hH * .48}
+    C ${hcx + hL * .16} ${hcy + hH * .46}, ${hcx + hL * .30} ${hcy + hH * .38}, ${hcx + hL * .36} ${hcy + hH * .22}
+    C ${hcx + hL * .44} ${hcy + hH * .10}, ${hcx + hL * .54} ${hcy + hH * .02}, ${hcx + hL * .55} ${hcy - hH * .12}
+    C ${hcx + hL * .56} ${hcy - hH * .26}, ${hcx + hL * .44} ${hcy - hH * .34}, ${hcx + hL * (.30 - mz * .14)} ${hcy - hH * .36}
+    C ${hcx + hL * .06} ${hcy - hH * .40}, ${hcx - hL * .24} ${hcy - hH * .42}, ${hcx - hL * .42} ${hcy - hH * .30}
+    C ${hcx - hL * .52} ${hcy - hH * .20}, ${hcx - hL * .53} ${hcy - hH * .06}, ${hcx - hL * .52} ${hcy + hH * .10} Z`;
+
+  /* Ears. The near one full size, the far one set back and smaller, so
+     the head keeps a silhouette at thumbnail size. */
+  const eh = p.ear * S, ey = hcy + hH * .40;
+  const ear = (x, h, w) => `M ${x - w} ${ey - h * .06} C ${x - w * .9} ${ey + h * .5}, ${x - w * .5} ${ey + h * .8}, ${x - w * .15} ${ey + h}
+                            C ${x + w * .25} ${ey + h * .55}, ${x + w * .75} ${ey + h * .22}, ${x + w} ${ey - h * .10} Z`;
+  const ears = ear(hcx - hL * .34, eh * .82, hL * .26) + ear(hcx - hL * .02, eh, hL * .30);
+
+  /* Legs. Hind legs zigzag through stifle and hock, fore legs run nearly
+     straight, which is most of what separates the two at a glance. */
+  const w = .042 * S * gi;
+  const fore = px => [px, bri + .18 * S, px + .010 * L, B * .54, px - .008 * L, B * .24, px + .004 * L];
+  const hind = px => [px, B + .26 * S, px + .062 * L, B * .60, px - .018 * L, B * .30, px + .034 * L];
+  const off = .052 * L;
+  const nearFore = limb(fore(shX + .018 * L), w, false);
+  const nearHind = limb(hind(hipX - .012 * L), w * 1.04, true);
+  const farFore  = limb(fore(shX + .018 * L - off), w * .93, false);
+  const farHind  = limb(hind(hipX - .012 * L - off * .8), w * .97, true);
+
+  /* Tail: three tapering segments along a falling curve, so length is
+     measured along the tail the way a tail is actually measured. */
+  const tw = p.tailW * S;
+  const t0x = -.012 * L, t0y = yR - .045 * S;
+  const t1x = t0x - T * .34, t1y = t0y - T * .26;
+  const t2x = t1x - T * .32, t2y = t1y - T * .10;
+  const t3x = t2x - T * .22, t3y = t2y + T * .14;
+  const tail = taper(t0x, t0y, tw * .5, t1x, t1y, tw * .40, tw * .55)
+             + taper(t1x, t1y, tw * .40, t2x, t2y, tw * .30, tw * .30)
+             + taper(t2x, t2y, tw * .30, t3x, t3y, tw * .17, -tw * .45);
+
+  return {
+    far: farFore + farHind,
+    body: torso + haunch + shoulder + neck + head + ears + nearFore + nearHind,
+    tail,
+    height: S,
+    length: L + T * .72
+  };
+}
+
+/* The person. Front view, built on the usual seven-and-a-half heads, so
+   the figure stays believable from a toddler's height to a tall adult. */
+function human(H) {
+  const h = H / 7.6;
+  const shoulderY = H - 1.45 * h, hipY = H - 4.05 * h, kneeY = H - 5.6 * h;
+  const sw = h * .92, hw = h * .72, aw = h * .20, lw = h * .26;
+  return `
+    M ${-h * .40} ${H - h * .52}
+    C ${-h * .40} ${H - h * .04}, ${h * .40} ${H - h * .04}, ${h * .40} ${H - h * .52}
+    C ${h * .40} ${H - h * .95}, ${-h * .40} ${H - h * .95}, ${-h * .40} ${H - h * .52} Z
+    M ${-h * .17} ${H - h * .95} L ${h * .17} ${H - h * .95} L ${h * .20} ${shoulderY + h * .10}
+    L ${sw} ${shoulderY} C ${sw + aw * .5} ${shoulderY - h * .05}, ${sw + aw} ${shoulderY - h * .25}, ${sw + aw * .95} ${shoulderY - h * 1.0}
+    L ${sw + aw * .80} ${hipY + h * .30} L ${sw - aw * .15} ${hipY + h * .38}
+    L ${hw} ${hipY} L ${lw * 1.5} ${kneeY} L ${lw * 1.35} ${h * .12}
+    L ${lw * .22} ${h * .12} L ${lw * .30} ${kneeY} L 0 ${hipY + h * .30}
+    L ${-lw * .30} ${kneeY} L ${-lw * .22} ${h * .12}
+    L ${-lw * 1.35} ${h * .12} L ${-lw * 1.5} ${kneeY} L ${-hw} ${hipY}
+    L ${-(sw - aw * .15)} ${hipY + h * .38} L ${-(sw + aw * .80)} ${hipY + h * .30}
+    L ${-(sw + aw * .95)} ${shoulderY - h * 1.0}
+    C ${-(sw + aw)} ${shoulderY - h * .25}, ${-(sw + aw * .5)} ${shoulderY - h * .05}, ${-sw} ${shoulderY}
+    L ${-h * .20} ${shoulderY + h * .10} Z`;
+}
+
+/* ── Species data ──────────────────────────────────────────────────
+   Demo figures only. Shoulder height is missing from 24 of the 40 live
+   pages, so several of these are reasoned from body length rather than
+   published, and all of them need checking against a source before this
+   goes anywhere near production. S and L in inches, T along the curve. */
+const CATS = [
+  { id: 'cheetah',  name: 'Cheetah',          S: 33, L: 50, T: 30, plan: 'sprinter',   st: 2, stw: 'Vulnerable',       wt: '80&ndash;140 lb', kg: '36&ndash;64 kg', life: '12&ndash;14 years', proj: 'Tsavo Cheetah Project' },
+  { id: 'lion',     name: 'Lion',             S: 47, L: 84, T: 35, plan: 'pantherine', st: 2, stw: 'Vulnerable',       wt: '265&ndash;550 lb', kg: '120&ndash;250 kg', life: 'up to 18 years', proj: 'Living with Lions' },
+  { id: 'tiger',    name: 'Tiger',            S: 42, L: 75, T: 36, plan: 'pantherine', st: 3, stw: 'Endangered',       wt: '200&ndash;930 lb', kg: '91&ndash;423 kg', life: '8&ndash;10 years', proj: '' },
+  { id: 'snow',     name: 'Snow leopard',     S: 24, L: 48, T: 36, plan: 'pantherine', st: 2, stw: 'Vulnerable',       wt: '55&ndash;165 lb', kg: '25&ndash;75 kg', life: '15&ndash;18 years', proj: '' },
+  { id: 'puma',     name: 'Mountain lion',    S: 27, L: 50, T: 30, plan: 'puma',       st: 0, stw: 'Least Concern',    wt: '64&ndash;265 lb', kg: '29&ndash;120 kg', life: '8&ndash;13 years', proj: 'Bay Area Puma Project' },
+  { id: 'bobcat',   name: 'Bobcat',           S: 18, L: 32, T: 6,  plan: 'lynx',       st: 0, stw: 'Least Concern',    wt: '9&ndash;33 lb', kg: '4&ndash;15 kg', life: 'up to 12 years', proj: 'Bay Area Bobcat Project' },
+  { id: 'eurlynx',  name: 'Eurasian lynx',    S: 25, L: 39, T: 8,  plan: 'lynx',       st: 0, stw: 'Least Concern',    wt: '40&ndash;77 lb', kg: '18&ndash;35 kg', life: '10&ndash;17 years', proj: '' },
+  { id: 'serval',   name: 'Serval',           S: 23, L: 33, T: 14, plan: 'longleg',    st: 0, stw: 'Least Concern',    wt: '20&ndash;40 lb', kg: '9&ndash;18 kg', life: 'up to 19 years', proj: '' },
+  { id: 'caracal',  name: 'Caracal',          S: 18, L: 28, T: 11, plan: 'longleg',    st: 0, stw: 'Least Concern',    wt: '18&ndash;31 lb', kg: '8&ndash;14 kg', life: '12&ndash;17 years', proj: '' },
+  { id: 'clouded',  name: 'Clouded leopard',  S: 21, L: 36, T: 33, plan: 'lowslung',   st: 2, stw: 'Vulnerable',       wt: '35&ndash;44 lb', kg: '16&ndash;20 kg', life: '11&ndash;17 years', proj: '' },
+  { id: 'jaguarundi', name: 'Jaguarundi',     S: 12, L: 25, T: 18, plan: 'lowslung',   st: 0, stw: 'Least Concern',    wt: '4&ndash;20 lb', kg: '2&ndash;9 kg', life: '10&ndash;15 years', proj: '' },
+  { id: 'domestic', name: 'House cat',        S: 10, L: 18, T: 11, plan: 'smallcat',   st: 0, stw: 'Domesticated',     wt: '5&ndash;20 lb', kg: '2.3&ndash;9 kg', life: '12&ndash;18 years', proj: '' },
+  { id: 'rusty',    name: 'Rusty-spotted cat', S: 7, L: 16, T: 8,  plan: 'smallcat',   st: 1, stw: 'Near Threatened',  wt: '2&ndash;3.5 lb', kg: '0.8&ndash;1.6 kg', life: '10&ndash;12 years', proj: '' }
+];
+const byId = id => CATS.find(c => c.id === id);
+const HOUSECAT = byId('domestic');
+
+/* ── Painting ──────────────────────────────────────────────────────
+   One scale for the whole scene, derived from whichever is taller, the
+   person or the cat. Shrink the person and the cat grows on screen,
+   which is the entire point of the control. */
+function paint(svg, opts) {
+  const { catId, personH, W, H, pad, labels } = opts;
+  const c = byId(catId);
+  const g = cat(c.S, c.L, c.T, c.plan);
+
+  const tallest = Math.max(personH, c.S * 1.0);
+  const sceneH = tallest * 1.16;
+  const personW = personH / 7.6 * 2.4;
+  const sceneW = personW + c.L + c.T * .72 + HOUSECAT.L + HOUSECAT.T * .72 + tallest * .55;
+  const k = Math.min((H - pad * 2 - (labels ? 16 : 6)) / sceneH, (W - pad * 2) / sceneW);
+
+  const groundY = H - pad - (labels ? 16 : 6);
+  const X = x => pad + x * k;
+  const Y = y => groundY - y * k;
+
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  const root = el('g');
+
+  // Ground line. Everything stands on it, which is what makes the
+  // comparison legible at a glance.
+  root.appendChild(el('line', { x1: pad, y1: groundY, x2: W - pad, y2: groundY, class: 'ground' }));
+
+  // The person, on the left.
+  let cur = pad + personW * k * .5;
+  const hg = el('path', { d: human(personH), class: 'sil--human' });
+  hg.setAttribute('transform', `translate(${cur} ${groundY}) scale(${k} ${-k})`);
+  root.appendChild(hg);
+  if (labels) {
+    const t = el('text', { x: cur, y: Y(personH) - 7, class: 'dim__txt--sm', 'text-anchor': 'middle' });
+    t.textContent = opts.personLabel;
+    root.appendChild(t);
+  }
+
+  // The subject cat.
+  cur += personW * k * .5 + tallest * k * .16;
+  const cg = el('g', { transform: `translate(${cur} ${groundY}) scale(${k} ${-k})` });
+  cg.appendChild(el('path', { d: g.far, class: 'sil--ref' }));
+  cg.appendChild(el('path', { d: g.tail, class: 'sil--cat' }));
+  cg.appendChild(el('path', { d: g.body, class: 'sil--cat' }));
+  root.appendChild(cg);
+
+  if (labels) {
+    const nose = cur + c.L * k, tailRoot = cur;
+    const shoulderPx = Y(c.S), topPx = Y(c.S) - 12;
+
+    // Head and body, measured across the top.
+    const yA = Y(c.S) - 26;
+    root.appendChild(el('line', { x1: tailRoot, y1: yA, x2: nose, y2: yA, class: 'dim__line' }));
+    root.appendChild(el('line', { x1: tailRoot, y1: yA - 4, x2: tailRoot, y2: yA + 4, class: 'dim__tick' }));
+    root.appendChild(el('line', { x1: nose, y1: yA - 4, x2: nose, y2: yA + 4, class: 'dim__tick' }));
+    const tA = el('text', { x: (tailRoot + nose) / 2, y: yA - 6, class: 'dim__txt', 'text-anchor': 'middle' });
+    tA.textContent = labels.body; root.appendChild(tA);
+
+    // Shoulder height, as a dashed rule run back to the person.
+    root.appendChild(el('line', { x1: pad + personW * k * .5, y1: shoulderPx, x2: cur + c.L * k * .55, y2: shoulderPx, class: 'dim__dash' }));
+    const tS = el('text', { x: cur + c.L * k * .56, y: shoulderPx - 5, class: 'dim__txt' });
+    tS.textContent = labels.shoulder; root.appendChild(tS);
+    if (labels.hip) {
+      const tH = el('text', { x: cur + c.L * k * .56, y: shoulderPx + 11, class: 'dim__txt--sm' });
+      tH.textContent = labels.hip; root.appendChild(tH);
+    }
+
+    // Tail, labelled under its own span.
+    const tipX = cur - c.T * .72 * k;
+    const tT = el('text', { x: (tipX + tailRoot) / 2, y: groundY - 6, class: 'dim__txt--sm', 'text-anchor': 'middle' });
+    tT.textContent = labels.tail; root.appendChild(tT);
+  }
+
+  // The house cat, on the right, as the other end of the ruler.
+  const hcX = W - pad - (HOUSECAT.L + HOUSECAT.T * .72) * k - 4;
+  const hc = cat(HOUSECAT.S, HOUSECAT.L, HOUSECAT.T, HOUSECAT.plan);
+  const hcg = el('g', { transform: `translate(${hcX} ${groundY}) scale(${k} ${-k})` });
+  hcg.appendChild(el('path', { d: hc.tail, class: 'sil--alt' }));
+  hcg.appendChild(el('path', { d: hc.body, class: 'sil--alt' }));
+  root.appendChild(hcg);
+  if (labels && catId !== 'domestic') {
+    const t = el('text', { x: hcX + HOUSECAT.L * k * .4, y: Y(HOUSECAT.S) - 7, class: 'dim__txt--sm', 'text-anchor': 'middle' });
+    t.textContent = 'House cat'; root.appendChild(t);
+  }
+
+  svg.appendChild(root);
+}
+
+/* ── Controls ──────────────────────────────────────────────────────── */
+const DEF_IN = 69;                    // 5 ft 9 in
+let unit = 'in', heightIn = DEF_IN;
+
+const $ = id => document.getElementById(id);
+const fmtFt = i => `${Math.floor(i / 12)}&prime;${Math.round(i % 12)}&Prime;`;
+const inToCm = i => Math.round(i * 2.54);
+
+function render() {
+  const c = byId($('spSel').value);
+  const mid = (a, b) => `${a}–${b} in`;
+  paint($('scene'), {
+    catId: c.id, personH: heightIn, W: 640, H: 330, pad: 26, labels: {
+      body: `Head & body ${c.L - 6}–${c.L + 6} in`,
+      shoulder: `Shoulder ${c.S - 3}–${c.S + 3} in`,
+      hip: heightIn ? `about ${Math.round(c.S / heightIn * 100)}% of your height` : '',
+      tail: `Tail ${c.T - 3}–${c.T + 3} in`
+    },
+    personLabel: unit === 'in' ? `${Math.floor(heightIn / 12)}'${Math.round(heightIn % 12)}" you` : `${inToCm(heightIn)} cm you`
+  });
+  paint($('sceneP'), { catId: c.id, personH: heightIn, W: 360, H: 210, pad: 14, labels: null });
+
+  $('sceneCap').innerHTML = `Drawn to scale with a ${unit === 'in' ? fmtFt(heightIn) : inToCm(heightIn) + '&nbsp;cm'} adult and a house cat. Outlines are placeholder art; the scale is real.`;
+  $('sceneCapP').innerHTML = `Drawn to scale with a ${fmtFt(heightIn)} adult and a house cat.`;
+  $('cStatus').textContent = c.stw;
+  $('cWeight').innerHTML = c.wt;
+  $('cWeightKg').innerHTML = c.kg;
+  $('cLife').innerHTML = c.life;
+  $('cProject').style.display = c.proj ? '' : 'none';
+  if (c.proj) $('cProjName').textContent = c.proj;
+
+  document.querySelectorAll('#scene .sc span, .c__side .sc span').forEach(s => {
+    s.toggleAttribute('aria-current', +s.dataset.s === c.st);
+  });
+  $('hHint').innerHTML = unit === 'in'
+    ? `${fmtFt(heightIn)} &middot; ${inToCm(heightIn)} cm`
+    : `${inToCm(heightIn)} cm &middot; ${fmtFt(heightIn)}`;
+}
+
+function setUnit(u) {
+  if (u === unit) return;
+  unit = u;
+  const f = $('hIn');
+  if (u === 'cm') { f.value = inToCm(heightIn); f.min = 60; f.max = 245; f.step = 1; }
+  else { f.value = Math.round(heightIn * 2) / 2; f.min = 24; f.max = 96; f.step = .5; }
+  $('uIn').setAttribute('aria-pressed', String(u === 'in'));
+  $('uCm').setAttribute('aria-pressed', String(u === 'cm'));
+  render();
+}
+
+function readField() {
+  const v = parseFloat($('hIn').value);
+  if (!isFinite(v)) return;
+  const inches = unit === 'cm' ? v / 2.54 : v;
+  // Clamped rather than rejected: a child typing 36 should see a result,
+  // and nobody should be able to drive the scene to a degenerate size.
+  heightIn = Math.min(96, Math.max(24, inches));
+  render();
+}
+
+/* Seven body plans on one scale, to show the generator covers the range. */
+function paintZoo() {
+  const svg = $('zoo');
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  const picks = ['lion', 'tiger', 'puma', 'cheetah', 'eurlynx', 'serval', 'clouded', 'jaguarundi', 'bobcat', 'domestic', 'rusty'];
+  const W = 1180, rows = [picks.slice(0, 4), picks.slice(4, 8), picks.slice(8)];
+  const k = 4.05;
+  let y = 150;
+  rows.forEach(row => {
+    let x = 30;
+    row.forEach(id => {
+      const c = byId(id), g = cat(c.S, c.L, c.T, c.plan);
+      const grp = el('g', { transform: `translate(${x + c.T * .72 * k} ${y}) scale(${k} ${-k})` });
+      grp.appendChild(el('path', { d: g.far, class: 'sil--ref' }));
+      grp.appendChild(el('path', { d: g.tail, class: 'sil--cat' }));
+      grp.appendChild(el('path', { d: g.body, class: 'sil--cat' }));
+      svg.appendChild(grp);
+      const w = (c.L + c.T * .72) * k;
+      const t = el('text', { x: x + w / 2, y: y + 15, class: 'dim__txt--sm', 'text-anchor': 'middle' });
+      t.textContent = `${c.name} · ${c.plan}`;
+      svg.appendChild(t);
+      x += w + 34;
+    });
+    svg.appendChild(el('line', { x1: 20, y1: y, x2: W - 20, y2: y, class: 'ground' }));
+    y += 175;
+  });
+}
+
+CATS.forEach(c => {
+  const o = document.createElement('option');
+  o.value = c.id; o.textContent = c.name;
+  $('spSel').appendChild(o);
+});
+$('spSel').value = 'cheetah';
+$('spSel').addEventListener('change', render);
+$('hIn').addEventListener('input', readField);
+$('uIn').addEventListener('click', () => setUnit('in'));
+$('uCm').addEventListener('click', () => setUnit('cm'));
+$('hReset').addEventListener('click', () => { heightIn = DEF_IN; $('hIn').value = unit === 'cm' ? inToCm(DEF_IN) : DEF_IN; render(); });
+
+render();
+paintZoo();
+</script>
+</body>
+</html>
