@@ -16,12 +16,14 @@
   <link rel="stylesheet" href="base.css?v=136" />
   <link rel="stylesheet" href="components.css?v=136" />
   <link rel="stylesheet" href="rangemap.css?v=149" />
-  <link rel="stylesheet" href="page.css?v=169" />
+  <link rel="stylesheet" href="page.css?v=171" />
 
   <script src="components/site-nav.js?v=136"></script>
   <script src="components/site-footer.js?v=136"></script>
   <script src="components/site-donate.js?v=136"></script>
   <script src="components/rangemap.js?v=143" defer></script>
+  <script src="silhouettes40.js?v=4" defer></script>
+  <script src="components/species-scale.js?v=2" defer></script>
   <script src="components/page.js?v=143" defer></script>
 </head>
 
@@ -105,21 +107,32 @@
                 <span class="fact__label">Weight</span>
               </div>
 
-              <div class="fact fact--minor">
-                <span class="fact__value"><span class="fact__num">44&ndash;56</span><span class="fact__unit">in</span></span>
-                <span class="fact__label">Body length</span>
-              </div>
+            </div>
 
-              <div class="fact fact--minor">
-                <span class="fact__value"><span class="fact__num">2.5&ndash;3.0</span><span class="fact__unit">ft</span></span>
-                <span class="fact__label">Shoulder height</span>
+            <!-- Body length, shoulder height and tail length used to sit
+                 here as three more figures. They are drawn below instead:
+                 the same information, against the reader's own height. -->
+            <div class="scale" data-species="cheetah" data-hb="49.8" data-name="Cheetah" hidden>
+              <svg class="scale__svg" viewBox="0 0 640 300" role="img" aria-label="Cheetah drawn to scale beside a person and a house cat"></svg>
+              <p class="scale__caption"></p>
+              <div class="scale__ctl">
+                <span class="scale__label" id="cheetah-h-label">Your height</span>
+                <span class="scale__grp scale__imp">
+                  <input type="number" class="scale__ft" min="2" max="8" step="1" value="5" aria-label="Your height, feet" aria-describedby="cheetah-h-hint" />
+                  <span class="scale__suffix">ft</span>
+                  <input type="number" class="scale__in" min="-1" max="12" step="1" value="9" aria-label="Your height, inches" aria-describedby="cheetah-h-hint" />
+                  <span class="scale__suffix">in</span>
+                </span>
+                <span class="scale__grp scale__met" hidden>
+                  <input type="number" class="scale__cm" min="60" max="275" step="1" value="175" aria-label="Your height, centimetres" aria-describedby="cheetah-h-hint" />
+                  <span class="scale__suffix">cm</span>
+                </span>
+                <span class="scale__units" role="group" aria-label="Height units">
+                  <button type="button" class="scale__unit-in" aria-pressed="true">ft&thinsp;/&thinsp;in</button>
+                  <button type="button" class="scale__unit-cm" aria-pressed="false">cm</button>
+                </span>
+                <span class="scale__hint" id="cheetah-h-hint"></span>
               </div>
-
-              <div class="fact fact--minor">
-                <span class="fact__value"><span class="fact__num">26&ndash;33</span><span class="fact__unit">in</span></span>
-                <span class="fact__label">Tail length</span>
-              </div>
-
             </div>
 
             <a class="fact fact--project" href="project-tsavo.html">

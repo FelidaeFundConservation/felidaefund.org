@@ -1277,3 +1277,78 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
 
    One class beats .is-project on specificity grounds, so these rules
    win ties against the unscoped originals without !important. */
+
+/* ── Species scale ─────────────────────────────────────────────────
+   The three length facts drawn rather than listed. Body length,
+   shoulder height and tail length were three `.fact--minor` cells of
+   numbers nobody can picture; this is the same information as a
+   silhouette standing next to a person of the reader's own height.
+
+   Not scoped to one page type on purpose. It belongs to the species
+   facts panel, which is a species-page pattern, and if a project page
+   ever wants the same block it should get the same block.
+
+   The control is markup-first: the block ships hidden and the script
+   reveals it, so a reader without JS sees nothing half-built rather
+   than a height box that does not move anything. */
+.scale[hidden] { display: none; }
+.scale {
+  margin-top: 22px;
+  border-top: 1px solid rgba(var(--gold-rgb), .55);
+  padding-top: 18px;
+}
+/* Capped to the text measure rather than allowed the full prose track.
+   Left to fill 964px the drawing rendered 452px tall and pushed the facts
+   panel to 731px, half a screen to say what three small rows used to say.
+   The cap keeps it to the width the reader's eye is already tracking. */
+.scale__svg { display: block; width: 100%; max-width: 620px; height: auto; }
+.scale__caption {
+  font-family: var(--font-body); font-size: 12.5px;
+  color: var(--brown-400); margin: 6px 0 0;
+}
+.scale__ground { stroke: rgba(var(--brown-rgb), .45); stroke-width: 1; }
+.scale__human  { fill: var(--brown-400); }
+.scale__cat    { fill: var(--espresso-900); }
+.scale__alt    { fill: var(--brown-700); }
+.scale__dash   { stroke: #8a6a3a; stroke-width: 1; stroke-dasharray: 3 3; }
+.scale__rule   { stroke: #8a6a3a; stroke-width: 1; }
+.scale__dim {
+  font-family: var(--font-display); font-size: 11px;
+  font-weight: 700; fill: #6d5124;
+}
+.scale__tag {
+  font-family: var(--font-display); font-size: 10px;
+  font-weight: 600; fill: #857459;
+}
+
+/* Height control. One row, wrapping, so it never fights the panel for
+   width on a narrow screen. */
+.scale__ctl {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin-top: 12px;
+}
+.scale__ctl label,
+.scale__label { font-family: var(--font-body); font-size: 13.5px; color: var(--brown-800); }
+.scale__grp { display: inline-flex; align-items: baseline; gap: 5px; }
+.scale__grp[hidden] { display: none; }
+.scale__suffix { font-family: var(--font-body); font-size: 13px; color: var(--brown-400); }
+.scale__ctl input[type="number"] {
+  width: 56px; padding: 5px 7px;
+  font-family: var(--font-body); font-size: 14.5px; color: var(--espresso-900);
+  background: var(--cream-100);
+  border: 1px solid rgba(var(--brown-rgb), .3); border-radius: var(--r-sm);
+}
+.scale__ctl input:focus-visible {
+  outline: none; box-shadow: 0 0 0 3px rgba(var(--gold-rgb), .55);
+}
+.scale__units {
+  display: inline-flex; border: 1px solid rgba(var(--brown-rgb), .3);
+  border-radius: var(--r-sm); overflow: hidden;
+}
+.scale__units button {
+  font-family: var(--font-body); font-size: 13px;
+  padding: 5px 10px; border: 0; background: transparent;
+  color: var(--brown-800); cursor: pointer;
+}
+.scale__units button[aria-pressed="true"] { background: var(--brown-700); color: var(--cream-100); }
+.scale__hint { font-family: var(--font-body); font-size: 12.5px; color: var(--brown-400); }
