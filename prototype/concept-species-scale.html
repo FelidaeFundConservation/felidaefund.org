@@ -56,7 +56,10 @@
   padding: 14px 18px; text-decoration: none;
   border-radius: 0 0 var(--r-md) var(--r-md);
 }
-.spf__project img { width: 38px; height: 38px; border-radius: var(--r-sm); flex: none; object-fit: cover; }
+/* Project logos are not square. Tsavo's is 1378x676, so a 38x38 box with
+   object-fit: cover threw away half its width. Fixed height, free width,
+   capped: a wordmark stays legible and a square badge still fits. */
+.spf__project img { height: 34px; width: auto; max-width: 84px; flex: none; object-fit: contain; }
 .spf__plabel { font-family: var(--font-body); font-size: 14px; color: var(--brown-800); }
 .spf__pname { font-family: var(--font-display); font-weight: 700; font-size: 16px; color: var(--espresso-900); }
 .spf__parrow { margin-left: auto; color: var(--brown-700); font-size: 18px; }
@@ -123,14 +126,37 @@
   background: var(--cream-300); border: 1px solid rgba(var(--gold-rgb), .55);
   border-radius: var(--r-md);
 }
-.c__body { display: grid; grid-template-columns: minmax(0, 1fr) 260px; }
-.c__scene { padding: 16px 18px 10px; position: relative; }
-.c__side { padding: 20px 22px; border-left: 1px solid rgba(var(--gold-rgb), .55); }
+/* The drawing sits on the right and the three undrawable facts on the
+   left. Placement is by grid column rather than source order, so the
+   markup still reads scene-then-facts: that is the order the phone
+   stacks in, and the order a screen reader should hear, since the
+   drawing is the point and the facts are the footnote to it. */
+.c__body {
+  display: grid; grid-template-columns: 260px minmax(0, 1fr);
+  /* `start`, not the default stretch: the two columns size themselves
+     and neither is padded out to match the other. The drawing is the
+     reason this card exists, so its box should be the height the
+     drawing actually needs, not whatever height the facts happen to
+     reach on this species. */
+  align-items: start;
+  position: relative;
+}
+/* The divider lives on the container, not on either column. With the
+   columns free to differ in height, a border on one of them would stop
+   at an arbitrary place and read as a mistake. */
+.c__body::before {
+  content: ''; position: absolute; left: 260px; top: 0; bottom: 0;
+  width: 1px; background: rgba(var(--gold-rgb), .55);
+}
+.c__scene { grid-area: 1 / 2; padding: 16px 18px 10px; position: relative; }
+.c__side { grid-area: 1 / 1; padding: 15px 22px 11px; }
+/* Tighter than the drawing needs, so the facts come in under the
+   drawing's height and the row stays the drawing's to set. */
 .c__caption {
   font-family: var(--font-body); font-size: 12px; color: var(--brown-400);
   margin-top: 4px;
 }
-.c__fact + .c__fact { margin-top: 18px; }
+.c__fact + .c__fact { margin-top: 12px; }
 .c__flabel {
   font-family: var(--font-display); font-size: 11px; font-weight: 700;
   letter-spacing: .12em; text-transform: uppercase; color: var(--brown-700); margin-bottom: 3px;
@@ -188,7 +214,9 @@
 @media (max-width: 900px) {
   .a5__body, .c__body { grid-template-columns: 1fr; }
   .a5__status { border-right: 0; border-bottom: 1px solid rgba(var(--gold-rgb), .55); }
-  .c__side { border-left: 0; border-top: 1px solid rgba(var(--gold-rgb), .55); }
+  .c__scene, .c__side { grid-area: auto; }
+  .c__body::before { display: none; }
+  .c__side { border-top: 1px solid rgba(var(--gold-rgb), .55); }
 }
 
 /* ── Feasibility table ─────────────────────────────────────────────── */
@@ -315,7 +343,7 @@
                         <span data-s="2" aria-current="true">VU</span>
                         <span data-s="3">EN</span><span data-s="4">CR</span>
                       </div>
-                      <a class="a5__src" href="https://www.iucnredlist.org/species/219/259025524" target="_blank" rel="noopener" style="margin-top:12px;font-size:12.5px">Source: IUCN Red List</a>
+                      <a class="a5__src" href="https://www.iucnredlist.org/species/219/259025524" target="_blank" rel="noopener" style="margin-top:7px;font-size:12.5px">Source: IUCN Red List</a>
                     </div>
                     <div class="c__fact">
                       <div class="c__flabel">Weight</div>
@@ -339,7 +367,7 @@
                   <span class="c__hgt" id="gImp">
                     <input type="number" id="hFt" min="2" max="8" step="1" value="5" aria-label="Your height, feet" aria-describedby="hHint" />
                     <span class="c__suf">ft</span>
-                    <input type="number" id="hInch" min="0" max="11" step="1" value="9" aria-label="Your height, inches" aria-describedby="hHint" />
+                    <input type="number" id="hInch" min="-1" max="12" step="1" value="9" aria-label="Your height, inches" aria-describedby="hHint" />
                     <span class="c__suf">in</span>
                   </span>
                   <span class="c__hgt" id="gMet" hidden>
@@ -378,7 +406,7 @@
                   <svg id="sceneP" viewBox="0 0 360 210" width="100%" role="img" aria-label="Cheetah drawn to scale beside a person and a house cat"></svg>
                   <p class="c__caption" id="sceneCapP"></p>
                 </div>
-                <div class="c__side" style="border-left:0;border-top:1px solid rgba(var(--gold-rgb),.55);display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                <div class="c__side" style="border-right:0;border-top:1px solid rgba(var(--gold-rgb),.55);display:grid;grid-template-columns:1fr 1fr;gap:16px">
                   <div style="grid-column:1/-1">
                     <div class="c__flabel">Conservation status</div>
                     <div class="c__fval">Vulnerable</div>
@@ -405,11 +433,11 @@
 
     <!-- ══ Archetype proof ═════════════════════════════════════════ -->
     <section class="lab__sec">
-      <div class="lab__label">The 40-cat question · fifteen real species, one shared scale</div>
+      <div class="lab__label">The 40-cat question · all forty living felids, one shared scale</div>
       <div class="lab__stage">
-        <p class="spf__intro" style="margin-bottom:18px">Every cat below is on one shared scale, so the row reads as a size comparison and not just a line-up. Each is scaled only by its species' shoulder height; the lengths that come out are the drawing's own. For the cheetah that gives 80 inches nose to tail against a published 50 plus 30, which is the check that the traced proportions and the published numbers agree.</p>
-        <p class="spf__intro" style="margin-bottom:18px">These are fifteen separate species, not seven body plans reused. That is the better answer to the 40-cat question: PhyloPic carries most felids individually, so the species that have one get their own silhouette and only the stragglers need a near relative standing in. Adding a species is a path and three numbers.</p>
-        <svg id="zoo" viewBox="0 0 1180 520" width="100%" role="img" aria-label="Seven cat body plans drawn to a common scale"></svg>
+        <p class="spf__intro" style="margin-bottom:18px">All forty living cat species, every one on the same scale, largest to smallest. Each is scaled by its published head&ndash;body length from the IUCN Cat Specialist Group, the only measurement that exists for all forty. Tails and legs are excluded from the measurement, so a raised tail or a long stride cannot change how big a cat comes out.</p>
+        <p class="spf__intro" style="margin-bottom:18px">Five species are drawn with a close relative&rsquo;s silhouette because PhyloPic has no CC0 side profile of their own, and six drawings posed crouching or turned were refitted from their own shoulder height. Both are marked in the credits. Shoulder height is not used here at all: no source publishes it for all forty, which is the reason the earlier version stopped at fifteen.</p>
+        <svg id="zoo" viewBox="0 0 1180 520" width="100%" role="img" aria-label="All forty living cat species drawn to a common scale, largest to smallest"></svg>
       </div>
     </section>
 
@@ -417,17 +445,18 @@
     <section class="lab__sec">
       <div class="lab__label">What actually blocks this</div>
       <div class="lab__stage">
-        <p class="spf__intro">The art is sorted. The numbers are not. Here is what the 40 species pages carry today, parsed from their prose.</p>
+        <p class="spf__intro">Not the art, and no longer the measurements. All forty species now draw from one source: the <a href="https://www.catsg.org/cats/livingspecies" target="_blank" rel="noopener">IUCN SSC Cat Specialist Group</a> keeps a page per living felid, and the forty match the species list on this site exactly.</p>
         <table class="cov">
-          <thead><tr><th>Measurement</th><th>Pages that have it</th><th>What that means for C</th></tr></thead>
+          <thead><tr><th>Measurement</th><th>Species that have it</th><th>Where it came from</th></tr></thead>
           <tbody>
-            <tr><td><b>Body length</b></td><td><span class="ok">37 / 40</span></td><td>Usable, but mixed cm, m and feet, and several conflate head-body with total length</td></tr>
-            <tr><td><b>Weight</b></td><td><span class="ok">34 / 40</span></td><td>Fine. Not needed by the drawing</td></tr>
-            <tr><td><b>Tail length</b></td><td>31 / 40</td><td>Usable</td></tr>
-            <tr><td><b>Shoulder height</b></td><td><span class="bad">16 / 40</span></td><td>This is the blocker. It is the measurement a standing silhouette is scaled by</td></tr>
+            <tr><td><b>Head&ndash;body length</b></td><td><span class="ok">40 / 40</span></td><td>Cat Specialist Group. One unit, one source. This is what every drawing above is scaled by</td></tr>
+            <tr><td><b>Tail length</b></td><td><span class="ok">40 / 40</span></td><td>Cat Specialist Group</td></tr>
+            <tr><td><b>Weight</b></td><td><span class="ok">40 / 40</span></td><td>Cat Specialist Group. Not needed by the drawing</td></tr>
+            <tr><td><b>Shoulder height</b></td><td><span class="bad">0 / 40</span></td><td>Published nowhere. Not an oversight: shoulder height is not a standard field measurement for cats, so the drawings are fitted to head&ndash;body length instead and shoulder height is an output, never an input</td></tr>
           </tbody>
         </table>
-        <p class="spf__intro" style="margin-top:18px;margin-bottom:0">Four pages carry no measurements at all: Bornean clouded leopard, Iriomote cat, Andean mountain cat (partial), and the cheetah itself, whose numbers live in the facts panel rather than the prose. Several existing figures look wrong on their face: the lion's body length reads 70&ndash;250 cm, where 70 cm is a cub, and the bay cat's body and tail are both given as 32&ndash;39 cm.</p>
+        <p class="spf__intro" style="margin-top:18px">For comparison, the same four measurements parsed out of this site's own forty species pages: body length on 37, weight on 34, tail on 31, shoulder height on 16, in a mix of centimetres, metres and feet. Several figures are wrong on their face. The lion's body length reads 70&ndash;250&nbsp;cm, where 70&nbsp;cm is a cub, against 137&ndash;250&nbsp;cm from the Cat Specialist Group. The bay cat's body and tail are both given as 32&ndash;39&nbsp;cm.</p>
+        <p class="spf__intro" style="margin-bottom:0">What is left is honest art gaps, not data gaps. Five species have no CC0 side profile on PhyloPic and borrow a close relative's: serval, leopard cat, Sunda leopard cat, black-footed cat and European wildcat. Six more drawings are posed crouching or turned, which makes their measured head&ndash;body too short, so they are refitted from their own shoulder height at the median ratio of the rest. The European wildcat is both. Every one is marked in the credits below.</p>
       </div>
     </section>
 
@@ -436,7 +465,7 @@
       <div class="lab__label">Silhouette credits</div>
       <div class="lab__stage">
         <p class="spf__intro">All silhouettes come from <a href="https://www.phylopic.org" target="_blank" rel="noopener">PhyloPic</a> and are released under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>, which places them in the public domain and asks for nothing in return. Crediting the artists anyway is both courteous and what PhyloPic requests, so this list should travel with the art if the pattern ships.</p>
-        <table class="cov" id="credits"><thead><tr><th>Species</th><th>Artist</th><th>Licence</th></tr></thead><tbody></tbody></table>
+        <table class="cov" id="credits"><thead><tr><th>Species</th><th>Artist</th><th>Licence</th><th>Note</th></tr></thead><tbody></tbody></table>
       </div>
     </section>
 
@@ -444,6 +473,7 @@
 </main>
 
 <script src="silhouettes.js?v=1"></script>
+<script src="silhouettes40.js?v=3"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════════
    Silhouettes from measurements
@@ -477,16 +507,20 @@ const el = (n, a = {}) => { const e = document.createElementNS(SVG, n); for (con
    The art is deliberately not generated. An earlier version built cats
    out of curves driven by the measurements; the scaling was right and the
    shapes were not, and no amount of tuning made them read as felids. */
-function sil(key) { return SIL[key] || null; }
+/* One silhouette set for the whole page. Option C used to read the
+   older SIL and scale by shoulder height; the row below reads SIL40 and
+   scales by published head-body length. Two sets meant two tigers, and
+   it meant Option C's "caracal" was quietly the African golden cat,
+   whose drawing had been filed under that key. */
+function sil(key) { return SIL40[key] || null; }
 
 /* Append a cat to `parent`, standing on y = 0 of the parent's own
    coordinate system, scaled so its shoulder sits at `shoulderIn` inches,
    with x growing to the right in inches. */
-function placeCat(parent, key, shoulderIn, cls) {
+function placeCat(parent, key, hbIn, cls) {
   const a = sil(key);
   if (!a) return 0;
-  const drawnShoulder = a.ground - a.withers;      // shoulder height, drawing units
-  const k = shoulderIn / drawnShoulder;            // drawing units -> inches
+  const k = hbIn / a.hbw;                          // drawing units -> inches
   const w = a.bw * k;
 
   // Outer group: inches, y already flipped by the caller. Inner group
@@ -503,10 +537,17 @@ function placeCat(parent, key, shoulderIn, cls) {
   return w;                                        // width in inches
 }
 
-/* Width in inches a cat will occupy at a given shoulder height. */
-function catWidth(key, shoulderIn) {
+/* Width in inches a cat will occupy at a given head-body length. */
+function catWidth(key, hbIn) {
   const a = sil(key); if (!a) return 0;
-  return a.bw * (shoulderIn / (a.ground - a.withers));
+  return a.bw * (hbIn / a.hbw);
+}
+/* Shoulder height is now an output of the drawing, not an input to it:
+   no source publishes it for all forty species, so it is read back off
+   the art once the art has been fitted to a published head-body length. */
+function catShoulder(key, hbIn) {
+  const a = sil(key); if (!a) return 0;
+  return (a.ground - a.withers) * (hbIn / a.hbw);
 }
 
 /* The person, placed the same way the cats are but scaled by total
@@ -531,21 +572,21 @@ const humanWidth = heightIn => HUMAN.bw * (heightIn / HUMAN.bh);
    published, and all of them need checking against a source before this
    goes anywhere near production. S and L in inches, T along the curve. */
 const CATS = [
-  { id:'cheetah',   name:'Cheetah',           S:33, L:50, T:30, art:'cheetah-c',      st:2, stw:'Vulnerable',      wt:'80&ndash;140 lb',  kg:'36&ndash;64 kg',    life:'12&ndash;14 years', proj:'Tsavo Cheetah Project' },
-  { id:'lion',      name:'Lion',              S:47, L:84, T:35, art:'lion',           st:2, stw:'Vulnerable',      wt:'265&ndash;550 lb', kg:'120&ndash;250 kg',  life:'up to 18 years',    proj:'Living with Lions' },
-  { id:'tiger',     name:'Tiger',             S:42, L:75, T:36, art:'tiger-alt',      st:3, stw:'Endangered',      wt:'200&ndash;930 lb', kg:'91&ndash;423 kg',   life:'8&ndash;10 years',  proj:'' },
-  { id:'jaguar',    name:'Jaguar',            S:30, L:60, T:26, art:'jaguar',         st:1, stw:'Near Threatened', wt:'79&ndash;348 lb',  kg:'36&ndash;158 kg',   life:'12&ndash;15 years', proj:'' },
-  { id:'leopard',   name:'Leopard',           S:26, L:56, T:33, art:'leopard',        st:2, stw:'Vulnerable',      wt:'62&ndash;198 lb',  kg:'28&ndash;90 kg',    life:'12&ndash;17 years', proj:'' },
-  { id:'snow',      name:'Snow leopard',      S:24, L:48, T:36, art:'snowleopard',    st:2, stw:'Vulnerable',      wt:'55&ndash;165 lb',  kg:'25&ndash;75 kg',    life:'15&ndash;18 years', proj:'' },
-  { id:'puma',      name:'Mountain lion',     S:27, L:50, T:30, art:'puma',           st:0, stw:'Least Concern',   wt:'64&ndash;265 lb',  kg:'29&ndash;120 kg',   life:'8&ndash;13 years',  proj:'Bay Area Puma Project' },
-  { id:'bobcat',    name:'Bobcat',            S:18, L:32, T:6,  art:'bobcat',         st:0, stw:'Least Concern',   wt:'9&ndash;33 lb',    kg:'4&ndash;15 kg',     life:'up to 12 years',    proj:'Bay Area Bobcat Project' },
-  { id:'canlynx',   name:'Canada lynx',       S:22, L:36, T:5,  art:'lynx-can',       st:0, stw:'Least Concern',   wt:'11&ndash;37 lb',   kg:'5&ndash;17 kg',     life:'10&ndash;15 years', proj:'' },
-  { id:'caracal',   name:'Caracal',           S:18, L:28, T:11, art:'caracal',        st:0, stw:'Least Concern',   wt:'18&ndash;31 lb',   kg:'8&ndash;14 kg',     life:'12&ndash;17 years', proj:'' },
-  { id:'clouded',   name:'Clouded leopard',   S:21, L:36, T:33, art:'cloudedleopard', st:2, stw:'Vulnerable',      wt:'35&ndash;44 lb',   kg:'16&ndash;20 kg',    life:'11&ndash;17 years', proj:'' },
-  { id:'jaguarundi',name:'Jaguarundi',        S:12, L:25, T:18, art:'jaguarundi',     st:0, stw:'Least Concern',   wt:'4&ndash;20 lb',    kg:'2&ndash;9 kg',      life:'10&ndash;15 years', proj:'' },
-  { id:'flathead',  name:'Flat-headed cat',   S:9,  L:22, T:6,  art:'flatheaded',     st:3, stw:'Endangered',      wt:'3&ndash;6 lb',     kg:'1.5&ndash;2.5 kg',  life:'10&ndash;14 years', proj:'' },
-  { id:'oncilla',   name:'Oncilla',           S:9,  L:19, T:12, art:'oncilla',        st:2, stw:'Vulnerable',      wt:'3&ndash;7 lb',     kg:'1.5&ndash;3.0 kg',  life:'11&ndash;17 years', proj:'' },
-  { id:'domestic',  name:'House cat',         S:10, L:18, T:11, art:'housecat',       st:0, stw:'Domesticated',    wt:'5&ndash;20 lb',    kg:'2.3&ndash;9 kg',    life:'12&ndash;18 years', proj:'' }
+  { id:'cheetah',   name:'Cheetah',           S:33, L:50, T:30, art:'cheetah', hb:49.8,      st:2, stw:'Vulnerable',      wt:'80&ndash;140 lb',  kg:'36&ndash;64 kg',    life:'12&ndash;14 years', proj:'Tsavo Cheetah Project' },
+  { id:'lion',      name:'Lion',              S:47, L:84, T:35, art:'lions', hb:76.2,           st:2, stw:'Vulnerable',      wt:'265&ndash;550 lb', kg:'120&ndash;250 kg',  life:'up to 18 years',    proj:'Living with Lions' },
+  { id:'tiger',     name:'Tiger',             S:42, L:75, T:36, art:'tiger', hb:74.8,      st:3, stw:'Endangered',      wt:'200&ndash;930 lb', kg:'91&ndash;423 kg',   life:'8&ndash;10 years',  proj:'' },
+  { id:'jaguar',    name:'Jaguar',            S:30, L:60, T:26, art:'jaguar', hb:55.1,         st:1, stw:'Near Threatened', wt:'79&ndash;348 lb',  kg:'36&ndash;158 kg',   life:'12&ndash;15 years', proj:'' },
+  { id:'leopard',   name:'Leopard',           S:26, L:56, T:33, art:'leopard', hb:55.5,        st:2, stw:'Vulnerable',      wt:'62&ndash;198 lb',  kg:'28&ndash;90 kg',    life:'12&ndash;17 years', proj:'' },
+  { id:'snow',      name:'Snow leopard',      S:24, L:48, T:36, art:'snowleopard', hb:41.3,    st:2, stw:'Vulnerable',      wt:'55&ndash;165 lb',  kg:'25&ndash;75 kg',    life:'15&ndash;18 years', proj:'' },
+  { id:'puma',      name:'Mountain lion',     S:27, L:50, T:30, art:'puma', hb:49.2,           st:0, stw:'Least Concern',   wt:'64&ndash;265 lb',  kg:'29&ndash;120 kg',   life:'8&ndash;13 years',  proj:'Bay Area Puma Project' },
+  { id:'bobcat',    name:'Bobcat',            S:18, L:32, T:6,  art:'bobcat', hb:33.5,         st:0, stw:'Least Concern',   wt:'9&ndash;33 lb',    kg:'4&ndash;15 kg',     life:'up to 12 years',    proj:'Bay Area Bobcat Project' },
+  { id:'canlynx',   name:'Canada lynx',       S:22, L:36, T:5,  art:'canadalynx', hb:35.2,       st:0, stw:'Least Concern',   wt:'11&ndash;37 lb',   kg:'5&ndash;17 kg',     life:'10&ndash;15 years', proj:'' },
+  { id:'caracal',   name:'Caracal',           S:18, L:28, T:11, art:'caracal', hb:35.4,        st:0, stw:'Least Concern',   wt:'18&ndash;31 lb',   kg:'8&ndash;14 kg',     life:'12&ndash;17 years', proj:'' },
+  { id:'clouded',   name:'Clouded leopard',   S:21, L:36, T:33, art:'cloudedleopard', hb:34.8, st:2, stw:'Vulnerable',      wt:'35&ndash;44 lb',   kg:'16&ndash;20 kg',    life:'11&ndash;17 years', proj:'' },
+  { id:'jaguarundi',name:'Jaguarundi',        S:12, L:25, T:18, art:'jaguarundi', hb:24.9,     st:0, stw:'Least Concern',   wt:'4&ndash;20 lb',    kg:'2&ndash;9 kg',      life:'10&ndash;15 years', proj:'' },
+  { id:'flathead',  name:'Flat-headed cat',   S:9,  L:22, T:6,  art:'flatheadedcat', hb:19.1,     st:3, stw:'Endangered',      wt:'3&ndash;6 lb',     kg:'1.5&ndash;2.5 kg',  life:'10&ndash;14 years', proj:'' },
+  { id:'oncilla',   name:'Oncilla',           S:9,  L:19, T:12, art:'northerntigercat', hb:19.1,        st:2, stw:'Vulnerable',      wt:'3&ndash;7 lb',     kg:'1.5&ndash;3.0 kg',  life:'11&ndash;17 years', proj:'' },
+  { id:'domestic',  name:'House cat',         S:10, L:18, T:11, art:'housecat', hb:18.0,       st:0, stw:'Domesticated',    wt:'5&ndash;20 lb',    kg:'2.3&ndash;9 kg',    life:'12&ndash;18 years', proj:'' }
 ];
 const byId = id => CATS.find(c => c.id === id);
 const HOUSECAT = byId('domestic');
@@ -561,12 +602,16 @@ function paint(svg, opts) {
   // Everything is measured in inches, then one scale maps inches to px.
   // The scale follows whichever is taller, so shrinking the person makes
   // the cat grow on screen. That is the whole argument for this option.
-  const tallest = Math.max(personH, c.S * 1.25);
+  // Shoulder height is read back off the fitted drawing rather than
+  // carried as data, so the scene and the row agree on how tall a cat is.
+  const catS = catShoulder(c.art, c.hb);
+  const hcS = catShoulder(HOUSECAT.art, HOUSECAT.hb);
+  const tallest = Math.max(personH, catS * 1.25);
   const sceneH = tallest * 1.12;
   const personW = humanWidth(personH);
   const gap = tallest * .10;
-  const hcW0 = catWidth(HOUSECAT.art, HOUSECAT.S);
-  const catW0 = catWidth(c.art, c.S);
+  const hcW0 = catWidth(HOUSECAT.art, HOUSECAT.hb);
+  const catW0 = catWidth(c.art, c.hb);
   const sceneW = personW + gap + catW0 + gap + hcW0;
 
   const topRoom = labels ? 30 : 8;
@@ -592,22 +637,19 @@ function paint(svg, opts) {
   x += (personW + gap) * k;
 
   const catG = el('g', { transform: `translate(${x} ${groundY}) scale(${k} ${-k})` });
-  const catPx = placeCat(catG, c.art, c.S, 'sil--cat') * k;
+  const catPx = placeCat(catG, c.art, c.hb, 'sil--cat') * k;
   root.appendChild(catG);
 
   if (labels) {
-    const shoulderPx = Y(c.S);
-    // Shoulder height, run back to the person so the two are compared
-    // against the same rule rather than guessed at.
+    const shoulderPx = Y(catS);
+    /* The shoulder line stays but its figure does not. Where the cat's
+       shoulder lands on your leg is the comparison; "15-21 in" beside it
+       is a number the reader has to convert back into a picture they are
+       already looking at. Same reason the percentage is gone: this panel
+       is for seeing the size, not for being precise about it. */
     root.appendChild(el('line', { x1: x - (personW + gap) * k + personW * k * .5, y1: shoulderPx, x2: x + catPx * .62, y2: shoulderPx, class: 'dim__dash' }));
-    const tS = el('text', { x: x + catPx * .63, y: shoulderPx - 4, class: 'dim__txt' });
-    tS.textContent = labels.shoulder; root.appendChild(tS);
-    if (labels.hip) {
-      const tH = el('text', { x: x + catPx * .63, y: shoulderPx + 11, class: 'dim__txt--sm' });
-      tH.textContent = labels.hip; root.appendChild(tH);
-    }
     // Nose to tail tip, measured across the drawing's own width.
-    const yA = Y(c.S) - 20;
+    const yA = Y(catS) - 14;
     root.appendChild(el('line', { x1: x, y1: yA, x2: x + catPx, y2: yA, class: 'dim__line' }));
     root.appendChild(el('line', { x1: x, y1: yA - 4, x2: x, y2: yA + 4, class: 'dim__tick' }));
     root.appendChild(el('line', { x1: x + catPx, y1: yA - 4, x2: x + catPx, y2: yA + 4, class: 'dim__tick' }));
@@ -617,10 +659,10 @@ function paint(svg, opts) {
   x += catPx + gap * k;
 
   const hcG = el('g', { transform: `translate(${Math.min(x, W - pad - hcW0 * k)} ${groundY}) scale(${k} ${-k})` });
-  placeCat(hcG, HOUSECAT.art, HOUSECAT.S, 'sil--alt');
+  placeCat(hcG, HOUSECAT.art, HOUSECAT.hb, 'sil--alt');
   root.appendChild(hcG);
   if (labels && catId !== 'domestic') {
-    const t = el('text', { x: Math.min(x, W - pad - hcW0 * k) + hcW0 * k * .5, y: Y(HOUSECAT.S) - 6, class: 'dim__txt--sm', 'text-anchor': 'middle' });
+    const t = el('text', { x: Math.min(x, W - pad - hcW0 * k) + hcW0 * k * .5, y: Y(hcS) - 6, class: 'dim__txt--sm', 'text-anchor': 'middle' });
     t.textContent = 'House cat'; root.appendChild(t);
   }
   svg.appendChild(root);
@@ -639,12 +681,13 @@ function render() {
   const mid = (a, b) => `${a}–${b} in`;
   paint($('scene'), {
     catId: c.id, personH: heightIn, W: 640, H: 330, pad: 26, labels: {
-      body: `Nose to tail tip, about ${c.L + c.T} in`,
-      shoulder: `Shoulder ${c.S - 3}–${c.S + 3} in`,
-      hip: heightIn ? `about ${Math.round(c.S / heightIn * 100)}% of your height` : '',
-      tail: `Tail ${c.T - 3}–${c.T + 3} in`
+      // The rule has a tick at each end and runs nose to tail tip, so it
+      // already states what it measures. The words were restating it.
+      body: `${c.L + c.T} in`
     },
-    personLabel: unit === 'in' ? `${Math.floor(heightIn / 12)}'${Math.round(heightIn % 12)}" you` : `${inToCm(heightIn)} cm you`
+    // No height on the label: the field directly below the drawing says
+    // it, and the figure changes with it.
+    personLabel: 'you'
   });
   paint($('sceneP'), { catId: c.id, personH: heightIn, W: 360, H: 210, pad: 14, labels: null });
 
@@ -696,7 +739,36 @@ function setUnit(u) {
   render();
 }
 
+/* 5 ft 11 plus one click is 6 ft, not a dead end.
+
+   A plain max="11" just refuses the click, which leaves the spinner
+   stuck one inch short of every foot. Instead the field is allowed to
+   reach exactly 12 and -1, one step past either end, and a value
+   landing there is carried into the feet box.
+
+   Only 12 and -1 carry, never any out-of-range number. Typing a two
+   digit figure passes through 1 on its way to 14, and normalising on
+   every keystroke would move the caret out from under the typist. A
+   bare 12 is normalised because it means the same thing as the next
+   foot up, and nothing is lost by saying so. */
+const FT_MIN = 2, FT_MAX = 8;
+function carryInches() {
+  if (unit !== 'in') return;
+  const ft = parseFloat($('hFt').value), inch = parseFloat($('hInch').value);
+  if (!isFinite(inch) || !isFinite(ft)) return;
+  if (inch === 12) {
+    // At the very top the carry has nowhere to go, so hold at 8 ft 11
+    // rather than let the box read a height the drawing will not use.
+    if (ft + 1 <= FT_MAX) { $('hFt').value = ft + 1; $('hInch').value = 0; }
+    else { $('hInch').value = 11; }
+  } else if (inch === -1) {
+    if (ft - 1 >= FT_MIN) { $('hFt').value = ft - 1; $('hInch').value = 11; }
+    else { $('hInch').value = 0; }
+  }
+}
+
 function readField() {
+  carryInches();
   let inches;
   if (unit === 'in') {
     const ft = parseFloat($('hFt').value), inch = parseFloat($('hInch').value);
@@ -709,41 +781,91 @@ function readField() {
     if (!isFinite(cm)) return;
     inches = cm / 2.54;
   }
-  // Clamped rather than rejected: a child typing 3 ft should see a
-  // result, and nobody should drive the scene to a degenerate size.
-  heightIn = Math.min(96, Math.max(24, inches));
+  /* Clamped rather than rejected: a child typing 3 ft should see a
+     result, and nobody should drive the scene to a degenerate size.
+     The bounds are exactly what the two boxes can spell, 2 ft 0 to
+     8 ft 11, so the field can never show a height the scene is not
+     drawing. An earlier 96 inch ceiling meant 8 ft 1 displayed while
+     8 ft 0 was drawn. */
+  heightIn = Math.min(FT_MAX * 12 + 11, Math.max(FT_MIN * 12, inches));
   render();
 }
 
-/* Seven body plans on one scale, to show the generator covers the range. */
+const CATS40 = [{"id": "lions", "name": "Lion", "sci": "Panthera leo", "hb": 76.2, "tail": 31.5}, {"id": "tiger", "name": "Tiger", "sci": "Panthera tigris", "hb": 74.8, "tail": 39.4}, {"id": "leopard", "name": "Leopard", "sci": "Panthera pardus", "hb": 55.5, "tail": 29.9}, {"id": "jaguar", "name": "Jaguar", "sci": "Panthera onca", "hb": 55.1, "tail": 24.4}, {"id": "cheetah", "name": "Cheetah", "sci": "Acinonyx jubatus", "hb": 49.8, "tail": 28.3}, {"id": "puma", "name": "Puma", "sci": "Puma concolor", "hb": 49.2, "tail": 29.5}, {"id": "snowleopard", "name": "Snow leopard", "sci": "Panthera uncia", "hb": 41.3, "tail": 35.4}, {"id": "eurasianlynx", "name": "Eurasian lynx", "sci": "Lynx lynx", "hb": 41.3, "tail": 8.3}, {"id": "caracal", "name": "Caracal", "sci": "Caracal caracal", "hb": 35.4, "tail": 10.6}, {"id": "canadalynx", "name": "Canada lynx", "sci": "Lynx canadensis", "hb": 35.2, "tail": 4.9}, {"id": "cloudedleopard", "name": "Clouded leopard", "sci": "Neofelis nebulosa", "hb": 34.8, "tail": 29.9}, {"id": "asiangoldencat", "name": "Asian golden cat", "sci": "Catopuma temminckii", "hb": 34.6, "tail": 18.9}, {"id": "bobcat", "name": "Bobcat", "sci": "Lynx rufus", "hb": 33.5, "tail": 6.7}, {"id": "sundacloudedleopard", "name": "Sunda clouded leopard", "sci": "Neofelis diardi", "hb": 33.1, "tail": 29.9}, {"id": "serval", "name": "Serval", "sci": "Leptailurus serval", "hb": 31.3, "tail": 13.0}, {"id": "iberianlynx", "name": "Iberian lynx", "sci": "Lynx pardinus", "hb": 30.9, "tail": 5.3}, {"id": "africangoldencat", "name": "African golden cat", "sci": "Caracal aurata", "hb": 30.5, "tail": 12.4}, {"id": "ocelot", "name": "Ocelot", "sci": "Leopardus pardalis", "hb": 29.7, "tail": 15.7}, {"id": "fishingcat", "name": "Fishing cat", "sci": "Prionailurus viverrinus", "hb": 29.5, "tail": 10.8}, {"id": "chinesemountaincat", "name": "Chinese mountain cat", "sci": "Felis bieti", "hb": 28.5, "tail": 12.6}, {"id": "junglecat", "name": "Jungle cat", "sci": "Felis chaus", "hb": 26.4, "tail": 9.4}, {"id": "andeanmountaincat", "name": "Andean mountain cat", "sci": "Leopardus jacobita", "hb": 26.0, "tail": 17.5}, {"id": "geoffroyscat", "name": "Geoffroy's cat", "sci": "Leopardus geoffroyi", "hb": 25.8, "tail": 12.4}, {"id": "jaguarundi", "name": "Jaguarundi", "sci": "Herpailurus yagouaroundi", "hb": 24.9, "tail": 17.0}, {"id": "europeanwildcat", "name": "European wildcat", "sci": "Felis silvestris", "hb": 24.6, "tail": 11.8}, {"id": "pampascat", "name": "Pampas cat", "sci": "Leopardus colocola", "hb": 23.8, "tail": 10.8}, {"id": "africanwildcat", "name": "African wildcat", "sci": "Felis lybica", "hb": 23.7, "tail": 11.6}, {"id": "baycat", "name": "Bay cat", "sci": "Catopuma badia", "hb": 23.6, "tail": 14.2}, {"id": "margay", "name": "Margay", "sci": "Leopardus wiedii", "hb": 22.6, "tail": 14.8}, {"id": "pallasscat", "name": "Pallas's cat", "sci": "Otocolobus manul", "hb": 21.9, "tail": 10.2}, {"id": "leopardcat", "name": "Leopard cat", "sci": "Prionailurus bengalensis", "hb": 21.7, "tail": 9.8}, {"id": "sundaleopardcat", "name": "Sunda leopard cat", "sci": "Prionailurus javanensis", "hb": 21.7, "tail": 9.8}, {"id": "marbledcat", "name": "Marbled cat", "sci": "Pardofelis marmorata", "hb": 21.1, "tail": 17.9}, {"id": "northerntigercat", "name": "Northern tiger cat", "sci": "Leopardus tigrinus", "hb": 19.1, "tail": 12.2}, {"id": "southerntigercat", "name": "Southern tiger cat", "sci": "Leopardus guttulus", "hb": 19.1, "tail": 12.2}, {"id": "flatheadedcat", "name": "Flat-headed cat", "sci": "Prionailurus planiceps", "hb": 19.1, "tail": 5.9}, {"id": "kodkod", "name": "Kodkod", "sci": "Leopardus guina", "hb": 18.3, "tail": 8.9}, {"id": "sandcat", "name": "Sand cat", "sci": "Felis margarita", "hb": 17.9, "tail": 10.4}, {"id": "blackfootedcat", "name": "Black-footed cat", "sci": "Felis nigripes", "hb": 17.5, "tail": 6.7}, {"id": "rustyspottedcat", "name": "Rusty-spotted cat", "sci": "Prionailurus rubiginosus", "hb": 16.3, "tail": 8.9}];
+
+/* All forty, laid out largest to smallest on one scale.
+
+   The scale input is published head-body length, not shoulder height.
+   Shoulder height is what a standing silhouette most naturally wants, but
+   no source carries it for all forty: the IUCN Cat Specialist Group, which
+   does keep a page per species, publishes weight, head-body length, tail
+   length, longevity and litter size, and no height at all. Head-body is the
+   one length that exists everywhere, so it is what the drawings fit to. */
+function placeCat40(parent, slug, hbIn, cls) {
+  const a = SIL40[slug];
+  if (!a) return 0;
+  const k = hbIn / a.hbw;                       // drawing units -> inches
+  const w = a.bw * k;
+  const g = el('g');
+  const mirror = a.flip ? `translate(${w} 0) scale(-1 1)` : '';
+  const toFloor = `translate(${-a.x0 * k} ${a.ground * k}) scale(${k} ${-k})`;
+  const outer = el('g', { transform: `${mirror} ${toFloor}`.trim() });
+  const inner = el('g', a.tr ? { transform: a.tr } : {});
+  a.d.forEach(d => inner.appendChild(el('path', { d, class: cls })));
+  outer.appendChild(inner);
+  g.appendChild(outer);
+  parent.appendChild(g);
+  return w;
+}
+const width40 = (slug, hbIn) => SIL40[slug] ? SIL40[slug].bw * (hbIn / SIL40[slug].hbw) : 0;
+
 function paintZoo() {
   const svg = $('zoo');
   while (svg.firstChild) svg.removeChild(svg.firstChild);
-  const W = 1180, rows = [
-    ['lion', 'tiger', 'jaguar'],
-    ['leopard', 'cheetah', 'snow', 'puma'],
-    ['clouded', 'canlynx', 'bobcat', 'caracal'],
-    ['jaguarundi', 'flathead', 'oncilla', 'domestic']
-  ];
-  // One scale across every row, so the sizes are comparable down the page
-  // as well as across it.
-  const k = 2.35;
-  let y = 128;
+  const W = 1180, pad = 22, gap = 22, labelGap = 15;
+  const inchW = c => SIL40[c.id] ? SIL40[c.id].bw * (c.hb / SIL40[c.id].hbw) : 0;
+  const inchH = c => SIL40[c.id] ? SIL40[c.id].ground * (c.hb / SIL40[c.id].hbw) : 0;
+  // A slot is as wide as the cat or as wide as its name, whichever is more,
+  // or "Black-footed cat" and "Rusty-spotted cat" collide at the small end.
+  const nameW = c => c.name.length * 5.4;
+
+  // One scale for the whole figure, so a lion and a rusty-spotted cat stay
+  // comparable down the page as well as across it. Shrink until it fits.
+  let k = 4, rows = [];
+  for (; k > 0.2; k -= 0.02) {
+    rows = []; let row = [], used = 0;
+    for (const c of CATS40) {
+      const w = inchW(c) * k, slot = Math.max(w, nameW(c));
+      if (used && used + gap + slot > W - pad * 2) { rows.push(row); row = []; used = 0; }
+      row.push({ c, w, slot }); used += (used ? gap : 0) + slot;
+    }
+    if (row.length) rows.push(row);
+    if (rows.length <= 6) break;
+  }
+
+  // Row height comes from the tallest cat standing in it, so nothing is
+  // clipped by the row above.
+  let y = 0;
   rows.forEach(row => {
-    let x = 26;
-    row.forEach(id => {
-      const c = byId(id);
-      const g = el('g', { transform: `translate(${x} ${y}) scale(${k} ${-k})` });
-      const w = placeCat(g, c.art, c.S, 'sil--cat') * k;
+    const tall = Math.max(...row.map(({ c }) => inchH(c) * k));
+    y += tall + 10;
+    let x = pad;
+    row.forEach(({ c, w, slot }) => {
+      const g = el('g', { transform: `translate(${x + (slot - w) / 2} ${y}) scale(${k} ${-k})` });
+      placeCat40(g, c.id, c.hb, 'sil--cat');
       svg.appendChild(g);
-      const t = el('text', { x: x + w / 2, y: y + 14, class: 'dim__txt--sm', 'text-anchor': 'middle' });
-      t.textContent = c.name; svg.appendChild(t);
-      x += w + 30;
+      const t = el('text', { x: x + slot / 2, y: y + labelGap, class: 'dim__txt--sm', 'text-anchor': 'middle' });
+      t.textContent = c.name;
+      const title = el('title');
+      title.textContent = `${c.name} (${c.sci}): head-body ${c.hb} in, tail ${c.tail} in`;
+      t.appendChild(title);
+      svg.appendChild(t);
+      x += slot + gap;
     });
     svg.appendChild(el('line', { x1: 18, y1: y, x2: W - 18, y2: y, class: 'ground' }));
-    y += 128;
+    y += labelGap + 14;
   });
-  svg.setAttribute('viewBox', `0 0 ${W} ${y - 90}`);
+  svg.setAttribute('viewBox', `0 0 ${W} ${y}`);
 }
 
 CATS.forEach(c => {
@@ -766,13 +888,20 @@ syncFields();
 render();
 paintZoo();
 
-// Built from SIL_CREDITS rather than typed out, so a swapped silhouette
-// cannot leave a stale credit behind.
+// Built from CREDITS40 rather than typed out, so a swapped silhouette
+// cannot leave a stale credit behind, and so the two kinds of compromise
+// (a borrowed relative, a refitted pose) are stated next to the art they
+// apply to rather than buried in prose.
 (function credits() {
   const tb = document.querySelector('#credits tbody');
-  SIL_CREDITS.slice().sort((a, b) => a.taxon.localeCompare(b.taxon)).forEach(c => {
+  CREDITS40.slice().sort((a, b) => (a.taxon || '').localeCompare(b.taxon || '')).forEach(c => {
+    const notes = [];
+    if (c.substituteFor) notes.push('drawn with a close relative, no CC0 profile of its own');
+    if (c.fitted) notes.push('pose refitted from shoulder height');
+    if (c.sourceNote) notes.push(c.sourceNote);
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td><i>${c.taxon}</i></td><td>${c.artist}</td><td>${c.license}</td>`;
+    tr.innerHTML = `<td><i>${c.taxon || c.slug}</i></td><td>${c.artist}</td>` +
+                   `<td>${c.license}</td><td>${notes.join('; ') || '&mdash;'}</td>`;
     tb.appendChild(tr);
   });
 })();
