@@ -1362,3 +1362,85 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
 }
 .scale__units button[aria-pressed="true"] { background: var(--brown-700); color: var(--cream-100); }
 .scale__hint { font-family: var(--font-body); font-size: 12.5px; color: var(--brown-400); }
+
+/* ── Species facts, option A5 ──────────────────────────────────────
+   Daniel's. A cream card, no row dividers, conservation status given a
+   column of its own on the left and the five measurements ranged as a
+   table on the right, with metric as a quiet second column.
+
+   Built against the real tokens rather than copied off the workbench,
+   so that when it is put beside the live page the only thing differing
+   is the layout being judged.
+
+   Lives only on species-cheetah-a5.html. Nothing else loads it. */
+.a5 {
+  background: var(--cream-300);
+  border: 1px solid rgba(var(--gold-rgb), .55);
+  border-radius: var(--r-md);
+  margin-top: 26px;
+}
+.a5__body { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+.a5__status {
+  padding: 22px 24px 24px;
+  border-right: 1px solid rgba(var(--gold-rgb), .55);
+}
+.a5__kicker {
+  font-family: var(--font-display); font-size: 11px; font-weight: 700;
+  letter-spacing: .13em; text-transform: uppercase;
+  color: var(--brown-700); margin-bottom: 8px;
+}
+.a5__word {
+  font-family: var(--font-display); font-weight: 700; font-size: 25px;
+  color: var(--espresso-900); margin-bottom: 12px;
+}
+
+/* The full five-step band, which is A5's own call and not the one the
+   rest of the site makes: `.iucn__step:not([aria-current])` is hidden
+   globally, because at chip size the unreached steps read as decoration
+   rather than as a measure. A5 wants the ramp, so it is un-hidden here
+   and nowhere else. Reuses the published Red List colours already set
+   on .iucn__step rather than restating them. */
+.a5__band { display: flex; align-items: center; gap: 4px; }
+.a5__band .iucn__step {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: auto; height: auto; border-radius: 999px;
+  padding: 4px 9px 5px; opacity: .45;
+  font-family: var(--font-display); font-size: 11px; font-weight: 700;
+  letter-spacing: .05em; color: var(--fg); background: var(--c);
+}
+.a5__band .iucn__step[aria-current="true"] {
+  opacity: 1;
+  box-shadow: 0 0 0 1px rgba(var(--brown-rgb), .22);
+}
+.a5__ends {
+  display: flex; justify-content: space-between; margin-top: 7px;
+  font-family: var(--font-body); font-size: 12px; color: var(--brown-400);
+}
+.a5__src {
+  display: inline-block; margin-top: 22px;
+  font-family: var(--font-body); font-size: 13px; color: var(--brown-700);
+  text-decoration: underline; text-decoration-color: rgba(var(--brown-rgb), .35);
+}
+
+/* Three columns: label, figure, metric. The figure column gets a fixed
+   start rather than being pushed around by how long the label happens
+   to be, because the figures are the column the eye runs down. */
+.a5__rows { padding: 20px 24px 22px; display: grid; align-content: start; }
+.a5__row {
+  display: grid; grid-template-columns: 150px 1fr auto;
+  align-items: baseline; padding: 9px 0;
+}
+.a5__rlabel { font-family: var(--font-body); font-size: 15px; color: var(--brown-800); }
+.a5__rfig { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--espresso-900); }
+.a5__rmet { font-family: var(--font-body); font-size: 13px; color: var(--brown-400); }
+.a5__rnote { font-family: var(--font-body); font-style: italic; font-size: 13px; color: var(--brown-400); }
+
+@media (max-width: 760px) {
+  .a5__body { grid-template-columns: 1fr; }
+  .a5__status {
+    border-right: 0;
+    border-bottom: 1px solid rgba(var(--gold-rgb), .55);
+  }
+  .a5__row { grid-template-columns: 1fr auto; row-gap: 2px; }
+  .a5__rmet, .a5__rnote { grid-column: 2; }
+}
