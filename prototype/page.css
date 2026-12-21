@@ -1292,11 +1292,21 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
    reveals it, so a reader without JS sees nothing half-built rather
    than a height box that does not move anything. */
 .scale[hidden] { display: none; }
-.scale {
-  margin-top: 22px;
-  border-top: 1px solid rgba(var(--gold-rgb), .55);
-  padding-top: 18px;
-}
+/* Spacing, not a rule.
+
+   This block first had a border-top, which put a full-width hairline
+   directly above a drawing that carries its own floor line. Two near
+   parallel horizontals, different widths, different hues: the divider
+   ran the whole 949px prose track while the floor ran 574px inside the
+   drawing, so neither edge agreed with the other.
+
+   The panel had already settled this question once. `.fact--project`
+   carries a note about losing its own top rule for the same reason, so
+   that a panel holding several dividers would stop reading as ruled
+   paper. A wide gap opens a rank here and a wider one closes it. This
+   block gets the same treatment, which leaves the floor line as the
+   only horizontal in the drawing, where it means something. */
+.scale { margin-top: 30px; }
 /* Capped to the text measure rather than allowed the full prose track.
    Left to fill 964px the drawing rendered 452px tall and pushed the facts
    panel to 731px, half a screen to say what three small rows used to say.
