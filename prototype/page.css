@@ -1435,8 +1435,45 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
 .a5__rmet { font-family: var(--font-body); font-size: 13px; color: var(--brown-400); }
 .a5__rnote { font-family: var(--font-body); font-style: italic; font-size: 13px; color: var(--brown-400); }
 
+/* The project row, inside the card. One line: emblem, lead-in, name,
+   arrow. The arrow sits against the name rather than out at the right
+   margin, and the emblem is cut down to the height of that line. Both
+   are Daniel's calls, followed as drawn; the live page makes the other
+   choice, which is the point of having the two pages side by side.
+   Nothing at rest, a chip when you point at it, same as .fact--project. */
+.a5__project {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 24px 14px;
+  border-top: 1px solid rgba(var(--gold-rgb), .55);
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  text-decoration: none;
+  transition: background .15s;
+}
+.prose .a5__project, .prose .a5__project:hover { text-decoration: none; }
+.a5__logo {
+  width: 30px; height: 30px; flex: none; display: block;
+  object-fit: cover; object-position: left center; border-radius: 4px;
+}
+.a5__plabel { font-family: var(--font-body); font-size: 14px; color: var(--brown-700); }
+.a5__pname {
+  font-family: var(--font-display); font-weight: 700; font-size: 15px;
+  color: var(--espresso-900);
+}
+.a5__arrow {
+  color: var(--brown-700); font-size: 17px; line-height: 1; flex: none;
+  transition: transform .15s;
+}
+.a5__project:hover { background: var(--gold-100); }
+.a5__project:hover .a5__pname { color: var(--brown-700); }
+.a5__project:hover .a5__arrow { transform: translateX(3px); }
+.a5__project:focus-visible {
+  outline: none; background: var(--gold-100);
+  box-shadow: 0 0 0 3px rgba(var(--gold-rgb), .55);
+}
+
 @media (max-width: 760px) {
   .a5__body { grid-template-columns: 1fr; }
+  .a5__project { flex-wrap: wrap; row-gap: 3px; padding-left: 18px; padding-right: 18px; }
   .a5__status {
     border-right: 0;
     border-bottom: 1px solid rgba(var(--gold-rgb), .55);
