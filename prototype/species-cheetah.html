@@ -22,8 +22,6 @@
   <script src="components/site-footer.js?v=136"></script>
   <script src="components/site-donate.js?v=136"></script>
   <script src="components/rangemap.js?v=143" defer></script>
-  <script src="silhouettes40.js?v=4" defer></script>
-  <script src="components/species-scale.js?v=2" defer></script>
   <script src="components/page.js?v=143" defer></script>
 </head>
 
@@ -76,73 +74,50 @@
         <div class="prose reveal">
           <h2 id="species-facts">Species Facts</h2>
           <p>Cheetahs are not aggressive. During confrontation, the cheetah normally applies the flight mechanism as opposed to the fight mechanism. With its weak jaws and small teeth (the price it paid for speed), it cannot fight larger predators to protect its kill or its young.</p>
+          <!-- Daniel's A5 card: conservation status in a column of its own,
+               the five measurements ranged as a table, no row dividers.
+               Chosen 22 Dec 2026 over the silhouette scale that stood here
+               before. Ben picked it for the scanability of the figures;
+               Daniel wants the silhouettes more accurate before that idea
+               goes any further. The scale is parked rather than deleted:
+               concept-species-scale.html still carries it, with all forty
+               cats measured against one published source. -->
           <div class="facts">
-
-            <div class="facts__grid">
-
-              <div class="fact fact--status">
-                <span class="fact__value">
-                  <span class="iucn__track" role="img" aria-label="IUCN Red List status: Vulnerable, the third of five threat categories from Least Concern to Critically Endangered.">
-                    <span class="iucn__step" data-i="0" style="--i:0"   title="Least Concern">LC</span>
-                    <span class="iucn__step" data-i="1" style="--i:.25" title="Near Threatened">NT</span>
-                    <span class="iucn__step" data-i="2" style="--i:.5" title="Vulnerable" aria-current="true">VU</span>
-                    <span class="iucn__step" data-i="3" style="--i:.75" title="Endangered">EN</span>
-                    <span class="iucn__step" data-i="4" style="--i:1" title="Critically Endangered">CR</span>
+            <div class="a5">
+              <div class="a5__body">
+                <div class="a5__status">
+                  <div class="a5__kicker">Conservation status</div>
+                  <div class="a5__word">Vulnerable</div>
+                  <span class="iucn__track a5__band" role="img" aria-label="IUCN Red List status: Vulnerable, the third of five threat categories from Least Concern to Critically Endangered.">
+                    <span class="iucn__step" data-i="0" title="Least Concern">LC</span>
+                    <span class="iucn__step" data-i="1" title="Near Threatened">NT</span>
+                    <span class="iucn__step" data-i="2" title="Vulnerable" aria-current="true">VU</span>
+                    <span class="iucn__step" data-i="3" title="Endangered">EN</span>
+                    <span class="iucn__step" data-i="4" title="Critically Endangered">CR</span>
                   </span>
-                  <span class="fact__num">Vulnerable</span>
-                </span>
+                  <div class="a5__ends"><span>Least concern</span><span>Critically endangered</span></div>
+                  <a class="a5__src" href="https://www.iucnredlist.org/species/219/259025524" target="_blank" rel="noopener">Source: IUCN Red List<span class="sr-only">(opens in a new tab)</span></a>
+                </div>
+
+                <div class="a5__rows">
+                  <div class="a5__row"><span class="a5__rlabel">Lifespan</span><span class="a5__rfig">12&ndash;14 years</span><span class="a5__rnote">in the wild</span></div>
+                  <div class="a5__row"><span class="a5__rlabel">Weight</span><span class="a5__rfig">80&ndash;140 lb</span><span class="a5__rmet">36&ndash;64 kg</span></div>
+                  <div class="a5__row"><span class="a5__rlabel">Body length</span><span class="a5__rfig">44&ndash;56 in</span><span class="a5__rmet">112&ndash;142 cm</span></div>
+                  <div class="a5__row"><span class="a5__rlabel">Shoulder height</span><span class="a5__rfig">30&ndash;36 in</span><span class="a5__rmet">76&ndash;91 cm</span></div>
+                  <div class="a5__row"><span class="a5__rlabel">Tail length</span><span class="a5__rfig">26&ndash;33 in</span><span class="a5__rmet">66&ndash;84 cm</span></div>
+                </div>
               </div>
 
-              <div class="fact fact--cite">
-                <a class="fact__source" href="https://www.iucnredlist.org/species/219/259025524" target="_blank" rel="noopener">IUCN Red List<span class="sr-only">(opens in a new tab)</span></a>
-              </div>
-
-              <div class="fact">
-                <span class="fact__value"><span class="fact__num">12&ndash;14</span><span class="fact__unit">yrs</span><span class="fact__note">in the wild</span></span>
-                <span class="fact__label">Lifespan</span>
-              </div>
-
-              <div class="fact">
-                <span class="fact__value"><span class="fact__num">80&ndash;140</span><span class="fact__unit">lbs</span></span>
-                <span class="fact__label">Weight</span>
-              </div>
-
+              <!-- Daniel puts the project inside the card, on one line, with
+                   the arrow against the name rather than flung to the right
+                   margin. Followed as drawn. -->
+              <a class="a5__project" href="project-tsavo.html">
+                <img class="a5__logo" src="https://felidaefund.org/images/logos/projects/tsavo/logo_tsavo-03.png" alt="" loading="lazy" />
+                <span class="a5__plabel">Felidae works on this species:</span>
+                <span class="a5__pname">Tsavo Cheetah Project</span>
+                <span class="a5__arrow" aria-hidden="true">&rarr;</span>
+              </a>
             </div>
-
-            <!-- Body length, shoulder height and tail length used to sit
-                 here as three more figures. They are drawn below instead:
-                 the same information, against the reader's own height. -->
-            <div class="scale" data-species="cheetah" data-hb="49.8" data-name="Cheetah" hidden>
-              <svg class="scale__svg" viewBox="0 0 640 300" role="img" aria-label="Cheetah drawn to scale beside a person and a house cat"></svg>
-              <p class="scale__caption"></p>
-              <div class="scale__ctl">
-                <span class="scale__label" id="cheetah-h-label">Your height</span>
-                <span class="scale__grp scale__imp">
-                  <input type="number" class="scale__ft" min="2" max="8" step="1" value="5" aria-label="Your height, feet" aria-describedby="cheetah-h-hint" />
-                  <span class="scale__suffix">ft</span>
-                  <input type="number" class="scale__in" min="-1" max="12" step="1" value="9" aria-label="Your height, inches" aria-describedby="cheetah-h-hint" />
-                  <span class="scale__suffix">in</span>
-                </span>
-                <span class="scale__grp scale__met" hidden>
-                  <input type="number" class="scale__cm" min="60" max="275" step="1" value="175" aria-label="Your height, centimetres" aria-describedby="cheetah-h-hint" />
-                  <span class="scale__suffix">cm</span>
-                </span>
-                <span class="scale__units" role="group" aria-label="Height units">
-                  <button type="button" class="scale__unit-in" aria-pressed="true">ft&thinsp;/&thinsp;in</button>
-                  <button type="button" class="scale__unit-cm" aria-pressed="false">cm</button>
-                </span>
-                <span class="scale__hint" id="cheetah-h-hint"></span>
-              </div>
-            </div>
-
-            <a class="fact fact--project" href="project-tsavo.html">
-              <img class="fact__logo" src="https://felidaefund.org/images/logos/projects/tsavo/logo_tsavo-03.png" alt="" loading="lazy" />
-              <span>
-                <span class="fact__label">Felidae works on this species</span>
-                <span class="fact__value">Tsavo Cheetah Project</span>
-              </span>
-              <span class="fact__arrow" aria-hidden="true">→</span>
-            </a>
 
           </div>
           <h2 id="appearance-build">Appearance &amp; Build</h2>

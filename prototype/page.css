@@ -1363,16 +1363,15 @@ ol.prose-list > li::before, ol.prose-sublist > li::before {
 .scale__units button[aria-pressed="true"] { background: var(--brown-700); color: var(--cream-100); }
 .scale__hint { font-family: var(--font-body); font-size: 12.5px; color: var(--brown-400); }
 
-/* ── Species facts, option A5 ──────────────────────────────────────
-   Daniel's. A cream card, no row dividers, conservation status given a
-   column of its own on the left and the five measurements ranged as a
+/* ── Species facts ─────────────────────────────────────────────────
+   Daniel's A5. A cream card, no row dividers, conservation status given
+   a column of its own on the left and the five measurements ranged as a
    table on the right, with metric as a quiet second column.
 
-   Built against the real tokens rather than copied off the workbench,
-   so that when it is put beside the live page the only thing differing
-   is the layout being judged.
-
-   Lives only on species-cheetah-a5.html. Nothing else loads it. */
+   This is the species facts panel now, chosen 22 Dec 2026 over the
+   silhouette scale that stood here before. It was built against the real
+   tokens rather than copied off the workbench, which is why nothing had
+   to be reworked when it was promoted from a comparison page. */
 .a5 {
   background: var(--cream-300);
   border: 1px solid rgba(var(--gold-rgb), .55);
